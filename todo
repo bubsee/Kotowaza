@@ -1,6 +1,7 @@
 TODO:
 - fix villager facing direction when waiting
 - make villagers avoid each other
+- fix the fact that your sprite can get stuck in villagers
 - reskin villagers
 - decorate map (streetlights, sakura, shadows of villagers etc.)
 - camera zoom (togglable between pokemon style closer, and whole map)

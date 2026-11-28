@@ -38,14 +38,14 @@ object_records = [ #format: image, coords, 1=over or 0=under
     [objects.lake_tile, (275, 400), 0],
     [objects.lake_tile, (300, 400), 0],
     [objects.lake_tile, (315, 400), 0],
-    [objects.sakura, (775, 90), 0],  # right side sakura
-    [objects.sakura, (775, 140), 0],
-    [objects.sakura, (775, 190), 0],
-    [objects.sakura, (775, 240), 0],
-    [objects.sakura, (432, 90), 0],  # left side sakura
-    [objects.sakura, (432, 140), 0],
-    [objects.sakura, (432, 190), 0],
-    [objects.sakura, (432, 240), 0],
+    #[objects.sakura, (775, 90), 0],  # right side sakura
+    #[objects.sakura, (775, 140), 0],
+    #[objects.sakura, (775, 190), 0],
+    #[objects.sakura, (775, 240), 0],
+    #[objects.sakura, (432, 90), 0],  # left side sakura
+    #[objects.sakura, (432, 140), 0],
+    #[objects.sakura, (432, 190), 0],
+    #[objects.sakura, (432, 240), 0],
     [objects.pond, (591, 360), 0],  # pond
     [objects.tree, (854, 245), 0],  # left side trees
     [objects.tree, (854, 275), 0],
@@ -133,6 +133,11 @@ object_records = [ #format: image, coords, 1=over or 0=under
     [objects.lantern_right_left_half, (632+35/2, 560), 0],
     [objects.lantern_right_right_half, (632, 560), 1],
     [objects.lantern_left, (82, 543), 1],
+    [objects.lantern_left, (82, 360), 1],
     [objects.lantern_right, (157, 450), 1],
     [objects.big_tree_top_half, (500, 505), 1],
+    [objects.lantern_front, (490,320), 1],
+    [objects.lantern_back, (390,380), 1],
+
+    #[objects.lantern_fronts, (400,100), 1],
 ]

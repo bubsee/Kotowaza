@@ -10,6 +10,20 @@ from objects import left_flag
 
 villagers = []
 NPCs = []
+when_blocked_phrases = [
+    'Hey!',
+    'Excuse me.',
+    'Mind if I pass?',
+    'Coming through!',
+    'Oops, nearly bumped into you.',
+    'A little room, please?',
+    'Oi!',
+    'Do you mind?',
+    'Pardon me, just passing through.',
+    'Could I squeeze past?',
+    'I’m walking here!',
+    'Too busy to chat right now…'
+]
 
 
 
@@ -183,10 +197,10 @@ class Villager:
         return False
 
     def turn_to_face(self, player_x, player_y):       #called when a conversation is initiated
-        if player_x > (self.x + 5):
+        if player_x > (self.x):
             self.direction = 'right'
             return 'left'
-        elif player_x < (self.x - 5):
+        elif player_x < (self.x):
             self.direction = 'left'
             return 'right'
 

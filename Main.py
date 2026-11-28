@@ -1,4 +1,5 @@
 import pygame
+import pygame
 import sys
 import map
 import objects
