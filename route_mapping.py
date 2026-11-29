@@ -41,6 +41,9 @@ nodes = {
 }
 
 
+taken_edges = [   #AB means a to b is taken (not necessarily b to a)
+
+]
 
 def display_nodes(screen):
     for node in nodes:
