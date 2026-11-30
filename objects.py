@@ -22,7 +22,7 @@ lake_tile = pygame.image.load('img/tiles/lake.png')
 lake_tile = pygame.transform.scale(lake_tile, (TILE_WIDTH,TILE_WIDTH))
 path_tile = pygame.image.load('img/tiles/cobble.png')
 path_tile = pygame.transform.scale(path_tile, (TILE_WIDTH, TILE_WIDTH))
-house_floor_tile = load('img/tiles/tatami_floor.png', (TILE_WIDTH, TILE_WIDTH))
+house_floor_tile = load('img/tiles/tatami_floor.png', (75,75))
 
 #---------------------------------BUILDINGS-------------------------------------
 big_house = create('buildings/big_house',(200,180))
@@ -68,7 +68,11 @@ lantern_left =  create('details/lantern_front', (35,55))
 lantern_right =  pygame.transform.flip(lantern_left, True,False)
 lantern_right_left_half = lantern_right.subsurface(35/2,0,35/2,55)
 lantern_right_right_half = lantern_right.subsurface(0,0,35/2,55)
+
 #--------------icons-----------------
 icon = pygame.image.load('img/icons/red_fan.png')
 #fast_forward = pygame.image.load('img/icons/fast_forward.png')
 notebook_sheet = pygame.image.load('img/icons/notebook_sheet.png')
+
+#--------------home decor-----------------------
+home_back_wall = create('decor/home_back_wall',(485,150))
