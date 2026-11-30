@@ -1,6 +1,7 @@
 '''the file for all the constant variables (denoted by all caps)'''
 
-Run_Intro = True
+RUN_INTRO = False
+STARTER_BUILDING = None
 
 # Display Settings
 SCREEN_WIDTH = 1250

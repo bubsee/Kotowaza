@@ -13,6 +13,7 @@ import Player
 import route_mapping
 from Player import player_y
 import kotowaza_intro
+import Building_interiors
 from Settings import *
 
 frame = 0
@@ -58,12 +59,15 @@ while True:
     keys = pygame.key.get_pressed()
     sprite_hitbox = pygame.Rect(Player.player_x+1, Player.player_y+34, SPRITE_WIDTH-2, 8)
 
-    if  Run_Intro:
+    if  RUN_INTRO:
         kotowaza_intro.run()
         screen = pygame.display.get_surface()
-        Run_Intro = False
+        RUN_INTRO = False
 
-    if not notebook_open:
+    elif Player.building:
+        Building_interiors.render(Player.building)
+
+    elif not notebook_open:
         #key binding for movement of sprite and map movement
         if keys[pygame.K_LEFT] or keys[pygame.K_a]:
             Player.direction = "left"
@@ -98,7 +102,7 @@ while True:
 
 
         if keys[pygame.K_e] and entries.check_entry(Player.player_x,Player.player_y):
-            print('Home entrance triggered but no functionality...')
+            Player.building = entries.check_entry(Player.player_x, Player.player_y)
 
     else:
         Player.idling = True

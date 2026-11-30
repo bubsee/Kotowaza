@@ -14,6 +14,9 @@ player_x, player_y = PLAYER_START_X, PLAYER_START_Y
 # whether idling or not
 idling = True
 
+#set where player starts
+building = STARTER_BUILDING
+
 frame = 0
 frame_counter = 0
 
