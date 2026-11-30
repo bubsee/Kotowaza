@@ -8,3 +8,7 @@ TODO:
 - interactions between villagers
 - building entry (with interiors that you can walk around in)
 - code in tasks to be completed
+
+
+# next thing to work on is the building_interiors gameloop, which will build the map of the building, (from building_maps.py) much like the main game map, so use alot of that code.
+# you need to find the desired tile online and call it in tiles too
