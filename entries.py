@@ -1,5 +1,5 @@
 building_entries = {
-    'my house': (838,567),
+    'Home': (838,567),
     'main palace': (610,264),
     'food shop': (337,576),
     'shop': (469,573),
@@ -15,4 +15,5 @@ def check_entry(player_x, player_y):
         if abs(player_x - building_entries[building][0]) < 10 and abs(player_y - building_entries[building][1]) < 10:
             return building
     return False
+
 

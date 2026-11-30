@@ -65,7 +65,7 @@ while True:
         RUN_INTRO = False
 
     elif Player.building:
-        Building_interiors.render(Player.building)
+        Building_interiors.render(screen,Player.building)
 
     elif not notebook_open:
         #key binding for movement of sprite and map movement
