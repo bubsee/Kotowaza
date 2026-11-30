@@ -59,7 +59,7 @@ while True:
     keys = pygame.key.get_pressed()
     sprite_hitbox = pygame.Rect(Player.player_x+1, Player.player_y+34, SPRITE_WIDTH-2, 8)
 
-    if  RUN_INTRO:
+    if RUN_INTRO:
         kotowaza_intro.run()
         screen = pygame.display.get_surface()
         RUN_INTRO = False
