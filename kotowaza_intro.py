@@ -1,4 +1,4 @@
-"""Kotowaza's lotus intro. Run with Python 3.10+ (standard library only)."""
+"""Kotowaza's lotus intro. Run with Python 3.10+ (standard library only). Made with AI"""
 
 from __future__ import annotations
 

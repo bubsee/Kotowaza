@@ -1,5 +1,7 @@
 '''the file for all the constant variables (denoted by all caps)'''
 
+Play_Intro = True
+
 # Display Settings
 SCREEN_WIDTH = 1250
 SCREEN_HEIGHT = 700

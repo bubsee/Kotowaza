@@ -1,5 +1,4 @@
 import pygame
-import pygame
 import sys
 import map
 import objects
@@ -13,6 +12,7 @@ import sprites
 import Player
 import route_mapping
 from Player import player_y
+import kotowaza_intro
 from Settings import *
 
 frame = 0
@@ -57,6 +57,9 @@ while True:
 
     keys = pygame.key.get_pressed()
     sprite_hitbox = pygame.Rect(Player.player_x+1, Player.player_y+34, SPRITE_WIDTH-2, 8)
+
+    if Play_Intro:
+        kotowaza_intro.play()
 
     if not notebook_open:
         #key binding for movement of sprite and map movement
