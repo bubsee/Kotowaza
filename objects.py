@@ -22,6 +22,7 @@ lake_tile = pygame.image.load('img/tiles/lake.png')
 lake_tile = pygame.transform.scale(lake_tile, (TILE_WIDTH,TILE_WIDTH))
 path_tile = pygame.image.load('img/tiles/cobble.png')
 path_tile = pygame.transform.scale(path_tile, (TILE_WIDTH, TILE_WIDTH))
+house_floor_tile = load('img/tiles/tatami_floor.png', (TILE_WIDTH, TILE_WIDTH))
 
 #---------------------------------BUILDINGS-------------------------------------
 big_house = create('buildings/big_house',(200,180))

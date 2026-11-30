@@ -1,65 +1,63 @@
 import pygame
-
-import Building_interiors
+import sys
+import objects
 import Notebook
 import Player
-import Settings
-import objects
-from Game_loop import Overworld
+import kotowaza_intro
+import Building_interiors
+import Game_loop
+from Settings import *
 
+#-----game loops------
+notebook_open = False
+conversation_open = False
 
-def main():
-    pygame.init()
-    try:
-        pygame.display.set_caption("Kotowaza")
-        pygame.display.set_icon(objects.icon)
-        pygame.display.set_mode(
-            (Settings.SCREEN_WIDTH, Settings.SCREEN_HEIGHT), pygame.RESIZABLE
-        )
+pygame.init()
+pygame.display.set_caption('Kotowaza')
+pygame.display.set_icon(objects.icon)
+screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT), pygame.RESIZABLE)
 
-        if Settings.RUN_INTRO:
-            import kotowaza_intro
+background_surface = pygame.Surface(screen.get_size())
 
-            kotowaza_intro.run()
+clock = pygame.time.Clock()
 
-        overworld = Overworld()
-        clock = pygame.time.Clock()
-        notebook_background = None
+#event loop
+while True:
 
-        while True:
-            events = pygame.event.get()
-            screen = pygame.display.get_surface()
-            for event in events:
-                if event.type == pygame.QUIT:
-                    return
-                if event.type == pygame.KEYDOWN:
-                    if event.key == pygame.K_ESCAPE:
-                        return
-                    if event.key == pygame.K_TAB:
-                        if notebook_background is None:
-                            notebook_background = screen.copy()
-                        else:
-                            notebook_background = None
-                        Notebook.frame_pointer = 0
+    for event in pygame.event.get():
+        if event.type == pygame.KEYDOWN:
+            #bind tab to notebook open
+            if event.key == pygame.K_TAB:
+                notebook_open = not notebook_open
+                Notebook.frame_pointer = 0
+                if notebook_open:
+                    screenshot = screen.copy()
+            #bind escape to close
+            elif event.key == pygame.K_ESCAPE:
+                pygame.quit()
+                sys.exit()
+            elif event.key == pygame.K_h:
+                HITBOXES_SHOWING = not HITBOXES_SHOWING
+            elif event.key == pygame.K_n:
+                PATHFINDING_SHOWING = not PATHFINDING_SHOWING
 
-            if notebook_background is not None:
-                Notebook.run_notebook_screen(screen, True, notebook_background)
-            else:
-                if Player.building:
-                    Building_interiors.update(events)
-                else:
-                    overworld.update(events)
+        elif event.type == pygame.QUIT:
+            pygame.quit()
+            sys.exit()
 
-                if Player.building:
-                    Building_interiors.render(screen, Player.building)
-                else:
-                    overworld.render(screen)
+    if RUN_INTRO:
+        kotowaza_intro.run()
+        screen = pygame.display.get_surface()
+        RUN_INTRO = False
 
-            pygame.display.flip()
-            clock.tick(Settings.FPS_CAP)
-    finally:
-        pygame.quit()
+    elif Player.building:
+        screen.fill((0, 0, 0))
+        Building_interiors.render(screen,Player.building)
+    elif notebook_open:
+        Player.idling = True
+        Notebook.run_notebook_screen(screen, notebook_open, screenshot)
+    else:
+        Game_loop.run(screen, background_surface, HITBOXES_SHOWING, PATHFINDING_SHOWING)
 
-
-if __name__ == "__main__":
-    main()
+    clock.tick(FPS_CAP)
+    pygame.display.flip()
