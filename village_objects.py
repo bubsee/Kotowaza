@@ -138,6 +138,8 @@ object_records = [ #format: image, coords, 1=over or 0=under
     [objects.big_tree_top_half, (500, 505), 1],
     [objects.lantern_front, (490,320), 0],
     [objects.lantern_back, (390,380), 1],
+    [objects.lantern_front, (735,320), 0],
+    [objects.lantern_back, (925,380), 1],
 
     #[objects.lantern_fronts, (400,100), 1],
 ]
