@@ -76,3 +76,4 @@ notebook_sheet = pygame.image.load('img/icons/notebook_sheet.png')
 
 #--------------home decor-----------------------
 home_back_wall = create('decor/home_back_wall',(485,150))
+home_open_shoji = create('decor/home_open_shoji',(350,150))
