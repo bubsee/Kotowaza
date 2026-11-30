@@ -1,4 +1,4 @@
-RUN_INTRO = True
+RUN_INTRO = False
 STARTER_BUILDING = None
 
 # Display Settings
