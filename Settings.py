@@ -1,5 +1,3 @@
-'''the file for all the constant variables (denoted by all caps)'''
-
 RUN_INTRO = False
 STARTER_BUILDING = None
 
