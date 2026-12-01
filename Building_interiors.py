@@ -27,14 +27,14 @@ def render(screen, building):
     keys = pygame.key.get_pressed()
     Player.player_x, Player.player_y = HOME_X, HOME_Y
     Player.initialise_direction(HOME_INITIAL_DIRECTION)
-    Player.move(keys, Interior_hitboxes.movement_allowed)
+    Player.move(keys, True)
     Player.draw(screen,(i//FRAME_DELAY)%4, 1.9)
 
 
 
     # shoji door animation
     increment = 3        #how long in between animations (how quickly animation plays)
-    wait = 15     #how long before animation starts
+    wait = 20          #how long before animation starts
     if i <= wait:
         shoji = getattr(objects, f"home_open_shoji_frame_{1}")
     elif i <= wait + 4*increment:

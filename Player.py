@@ -15,7 +15,7 @@ frame_counter = 0
 def initialise_direction(initial_direction):
     global direction
     direction = initial_direction
-def move(keys, collision_check):       #decides how the sprite will mvoe based on key inputs
+def move(keys, collision_check):       #decides how the sprite will move based on key inputs
     global player_x, player_y, direction, idling
 
     new_x, new_y = player_x, player_y

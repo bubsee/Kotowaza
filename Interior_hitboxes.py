@@ -20,8 +20,22 @@ interior_hitboxes = {
 }
 
 
-def movement_allowed(hitbox, new_x, new_y, building):
-    # Check the building's floor boundaries
-    # Check its furniture hitboxes
-    # Return True or False
-    pass
+def movement_allowed(Building, new_x, new_y):
+    future_hitbox = pygame.Rect(new_x-1, new_y+34, 50,8)
+
+    corners = [[future_hitbox.left, future_hitbox.top],
+               [future_hitbox.right, future_hitbox.top],
+               [future_hitbox.left, future_hitbox.bottom],
+               [future_hitbox.right, future_hitbox.bottom]
+               ]
+
+    #check that none of the sprites hitbox corners would be off the path
+    for vertice in corners:
+        col, row = vertice[0] // 75, vertice[1] // 75
+        if map.grid[row][col] != 1:
+            return False
+
+    for item in interior_hitboxes[f'{Building}']:
+        if future_hitbox.colliderect(item):
+            return False
+    return True
