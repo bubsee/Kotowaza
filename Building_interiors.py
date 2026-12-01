@@ -22,6 +22,8 @@ def render(screen, building, hitboxes_showing):
     screen.blit(objects.home_back_wall, (382, 80))
     # plant vase
     screen.blit(objects.home_plant_vase, (608, 150))
+    #rug
+    screen.blit(objects.home_rug, (525, 350))
 
     #player animation
     keys = pygame.key.get_pressed()
@@ -44,7 +46,7 @@ def render(screen, building, hitboxes_showing):
     screen.blit(shoji, (526, 489))
     i = i + 1
     #screen.blit(objects.home_bonsai, (400,500))
-    screen.blit(objects.home_rug, (525,350))
+
 
     # hitboxes
     if hitboxes_showing:
