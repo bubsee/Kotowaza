@@ -15,36 +15,15 @@ frame_counter = 0
 
 interactable_villager = None
 
+Player.player_x, Player.player_y = MAIN_GAME_X, MAIN_GAME_Y
 
 def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     global frame, frame_counter, interactable_villager
 
     keys = pygame.key.get_pressed()
-    sprite_hitbox = pygame.Rect(Player.player_x+1, Player.player_y+34, SPRITE_WIDTH-2, 8)
+    Player.initialise_direction(MAIN_INITIAL_DIRECTION)
+    sprite_hitbox = Player.move(keys, hitboxes.movement_allowed)
 
-    #key binding for movement of sprite and map movement
-    if keys[pygame.K_LEFT] or keys[pygame.K_a]:
-        Player.direction = "left"
-        if hitboxes.movement_allowed(sprite_hitbox, Player.player_x - Player.PLAYER_SPEED , Player.player_y):
-            Player.player_x -= Player.PLAYER_SPEED
-            Player.idling = False
-    elif keys[pygame.K_RIGHT] or keys[pygame.K_d]:
-        Player.direction = "right"
-        if hitboxes.movement_allowed(sprite_hitbox, Player.player_x + Player.PLAYER_SPEED , Player.player_y):
-            Player.player_x += Player.PLAYER_SPEED
-            Player.idling = False
-    elif keys[pygame.K_UP] or keys[pygame.K_w]:
-        Player.direction = "up"
-        if hitboxes.movement_allowed(sprite_hitbox, Player.player_x  , Player.player_y - Player.PLAYER_SPEED):
-            Player.player_y -= Player.PLAYER_SPEED
-            Player.idling = False
-    elif keys[pygame.K_DOWN] or keys[pygame.K_s]:
-        Player.direction = "down"
-        if hitboxes.movement_allowed(sprite_hitbox, Player.player_x , Player.player_y + Player.PLAYER_SPEED):
-            Player.player_y += Player.PLAYER_SPEED
-            Player.idling = False
-    else:
-        Player.idling = True
 
     #villager interact
     if keys[pygame.K_f] and interactable_villager:
@@ -88,6 +67,7 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
         frame_counter = 0
 
         frame = frame % 4
+
 
 
     building = entries.check_entry(Player.player_x, Player.player_y)

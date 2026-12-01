@@ -1,6 +1,8 @@
 import Building_maps
 import objects
 import pygame
+import Player
+import Interior_hitboxes
 from Settings import *
 i = 4
 
@@ -22,17 +24,11 @@ def render(screen, building):
     screen.blit(objects.home_plant_vase, (608, 150))
 
     #player animation
-
-
-
-
-
-
-
-
-
-
-
+    keys = pygame.key.get_pressed()
+    Player.player_x, Player.player_y = HOME_X, HOME_Y
+    Player.initialise_direction(HOME_INITIAL_DIRECTION)
+    Player.move(keys, Interior_hitboxes.movement_allowed)
+    Player.draw(screen,(i//FRAME_DELAY)%4, 1.9)
 
 
 
