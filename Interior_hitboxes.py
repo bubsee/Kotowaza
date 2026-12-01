@@ -5,7 +5,8 @@ import Player
 # Each building has its own furniture hitboxes
 interior_hitboxes = {
     "Home": [
-        pygame.Rect(450, 250, 80, 40),  # flower pot
+        pygame.Rect(610,222,32,10),  # flower pot
+        #pygame.Rect(),  # bonsai
     ],
 
     "dojo": [
@@ -25,7 +26,7 @@ interior_hitboxes = {
 def movement_allowed(hitbox, new_x, new_y):
     Building = Player.building
     chosen_map = getattr(Building_maps, Building)
-    future_hitbox = pygame.Rect(new_x-1, new_y+34, 50,8)
+    future_hitbox = pygame.Rect(new_x-1.9, new_y+34*1.9, 50,8)
 
     corners = [[future_hitbox.left, future_hitbox.top],
                [future_hitbox.right - 1, future_hitbox.top],
