@@ -8,13 +8,16 @@ idling = True
 
 #set where player starts
 building = STARTER_BUILDING
+if building == None:
+    player_x, player_y = MAIN_GAME_X, MAIN_GAME_Y
+    direction = MAIN_INITIAL_DIRECTION
+elif building == "Home":
+    player_x, player_y = HOME_X, HOME_Y
+    direction = HOME_INITIAL_DIRECTION
 
 frame = 0
 frame_counter = 0
 
-def initialise_direction(initial_direction):
-    global direction
-    direction = initial_direction
 def move(keys, collision_check):       #decides how the sprite will move based on key inputs
     global player_x, player_y, direction, idling
 
