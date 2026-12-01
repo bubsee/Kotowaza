@@ -27,7 +27,7 @@ def render(screen, building):
     keys = pygame.key.get_pressed()
     Player.player_x, Player.player_y = HOME_X, HOME_Y
     Player.initialise_direction(HOME_INITIAL_DIRECTION)
-    Player.move(keys, True)
+    Player.move(keys, Interior_hitboxes.movement_allowed('Home', Player.player_x, Player.player_y))
     Player.draw(screen,(i//FRAME_DELAY)%4, 1.9)
 
 

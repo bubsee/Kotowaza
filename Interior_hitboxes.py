@@ -1,4 +1,5 @@
 import pygame
+import Building_maps
 
 # Each building has its own furniture hitboxes
 interior_hitboxes = {
@@ -32,7 +33,8 @@ def movement_allowed(Building, new_x, new_y):
     #check that none of the sprites hitbox corners would be off the path
     for vertice in corners:
         col, row = vertice[0] // 75, vertice[1] // 75
-        if map.grid[row][col] != 1:
+        map = getattr(Building_maps, Building)
+        if map[row][col] != 1:
             return False
 
     for item in interior_hitboxes[f'{Building}']:
