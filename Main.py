@@ -49,13 +49,12 @@ while True:
         kotowaza_intro.run()
         screen = pygame.display.get_surface()
         RUN_INTRO = False
-
     elif Player.building:
         screen.fill((0, 0, 0))
         Building_interiors.render(screen,Player.building)
     elif notebook_open:
         Player.idling = True
-        Notebook.run_notebook_screen(screen, notebook_open, screenshot)
+        Notebook.run_notebook_screen(screen, notebook_open. screenshot)
     else:
         Game_loop.run(screen, background_surface, HITBOXES_SHOWING, PATHFINDING_SHOWING)
 

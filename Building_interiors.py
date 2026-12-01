@@ -18,18 +18,34 @@ def render(screen, building):
     # ---------------decor------------
     #back wall
     screen.blit(objects.home_back_wall, (382, 80))
-    # shoji door animation
-    increment = 11        #how long in between animations (how quickly animation plays)
-    wait = 300     #how long before animation starts
-    if i <= wait:
-        x = increment
-    elif i <= wait + 5*increment:
-        x = i - (wait-increment)
-    shoji = getattr(objects, f"home_open_shoji_frame_{(x)//increment}")
+    # plant vase
+    screen.blit(objects.home_plant_vase, (608, 150))
 
-    if i > wait + 5 * increment:
+    #player animation
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    # shoji door animation
+    increment = 3        #how long in between animations (how quickly animation plays)
+    wait = 15     #how long before animation starts
+    if i <= wait:
+        shoji = getattr(objects, f"home_open_shoji_frame_{1}")
+    elif i <= wait + 4*increment:
+        x = (i - (wait-increment))//increment
+        shoji = getattr(objects, f"home_open_shoji_frame_{x}")
+    else:
+        shoji = getattr(objects, f"home_open_shoji_frame_{5}")
         shoji.set_alpha(255 - 4*(i - (wait + 5 * increment)))       #range is (0,255)
     screen.blit(shoji, (526, 489))
-
-    if i <= wait + 4 * increment:
-        i += increment
+    i = i + 1

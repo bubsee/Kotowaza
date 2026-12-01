@@ -3,8 +3,6 @@ import hitboxes
 import sprites
 from Settings import *
 
-
-
 # set direction
 direction = 'down'
 
