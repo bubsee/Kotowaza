@@ -76,9 +76,8 @@ notebook_sheet = pygame.image.load('img/icons/notebook_sheet.png')
 
 #--------------home decor-----------------------
 home_back_wall = create('decor/home_back_wall',(485,150))
-xxx,yyy = 350,150
-home_open_shoji_frame_1 = create('decor/home_open_shoji_frame_1',(xxx,yyy))
-home_open_shoji_frame_2 = create('decor/home_open_shoji_frame_2',(xxx,yyy))
-home_open_shoji_frame_3 = create('decor/home_open_shoji_frame_3',(xxx,yyy))
-home_open_shoji_frame_4 = create('decor/home_open_shoji_frame_4',(xxx,yyy))
-home_open_shoji_frame_5 = create('decor/home_open_shoji_frame_5',(xxx,yyy))
+home_open_shoji_frame_1 = create('decor/home_open_shoji_frame_1',(200,150))
+home_open_shoji_frame_2 = create('decor/home_open_shoji_frame_2',(200,150))
+home_open_shoji_frame_3 = create('decor/home_open_shoji_frame_3',(200,150))
+home_open_shoji_frame_4 = create('decor/home_open_shoji_frame_4',(200,150))
+home_open_shoji_frame_5 = create('decor/home_open_shoji_frame_5',(200,150))
