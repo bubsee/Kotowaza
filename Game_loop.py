@@ -15,13 +15,10 @@ frame_counter = 0
 
 interactable_villager = None
 
-Player.player_x, Player.player_y = MAIN_GAME_X, MAIN_GAME_Y
-
 def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     global frame, frame_counter, interactable_villager
 
     keys = pygame.key.get_pressed()
-    Player.initialise_direction(MAIN_INITIAL_DIRECTION)
     sprite_hitbox = Player.move(keys, hitboxes.movement_allowed)
 
 
@@ -74,6 +71,10 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     if building and hasattr(Building_maps, building):
         if keys[pygame.K_e]:
             Player.building = building
+            if building == 'Home':
+                Player.player_x, Player.player_y = HOME_X, HOME_Y
+                Player.direction = HOME_INITIAL_DIRECTION
+                Player.idling = True
         Text_popups.Label(screen, (Player.player_x+30, Player.player_y+40),  f'[E] Enter {building}')
 
     #pygame.draw.circle(screen, (0, 0, 0), (Player.player_x+13.5, Player.player_y+40), 6, 6)

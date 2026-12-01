@@ -1,5 +1,6 @@
 import pygame
 import Building_maps
+import Player
 
 # Each building has its own furniture hitboxes
 interior_hitboxes = {
@@ -21,20 +22,23 @@ interior_hitboxes = {
 }
 
 
-def movement_allowed(Building, new_x, new_y):
+def movement_allowed(hitbox, new_x, new_y):
+    Building = Player.building
+    chosen_map = getattr(Building_maps, Building)
     future_hitbox = pygame.Rect(new_x-1, new_y+34, 50,8)
 
     corners = [[future_hitbox.left, future_hitbox.top],
-               [future_hitbox.right, future_hitbox.top],
-               [future_hitbox.left, future_hitbox.bottom],
-               [future_hitbox.right, future_hitbox.bottom]
+               [future_hitbox.right - 1, future_hitbox.top],
+               [future_hitbox.left, future_hitbox.bottom - 1],
+               [future_hitbox.right - 1, future_hitbox.bottom - 1]
                ]
 
     #check that none of the sprites hitbox corners would be off the path
     for vertice in corners:
-        col, row = vertice[0] // 75, vertice[1] // 75
-        map = getattr(Building_maps, Building)
-        if map[row][col] != 1:
+        col, row = (vertice[0] - 25) // 75, vertice[1] // 75
+        if not (0 <= row < len(chosen_map) and 0 <= col < len(chosen_map[row])):
+            return False
+        if chosen_map[row][col] != 1:
             return False
 
     for item in interior_hitboxes[f'{Building}']:

@@ -25,7 +25,7 @@ def render(screen, building):
 
     #player animation
     keys = pygame.key.get_pressed()
-    Player.move(keys, lambda hitbox, x, y: Interior_hitboxes.movement_allowed(building, x, y))
+    Player.move(keys, Interior_hitboxes.movement_allowed)
     Player.draw(screen,(i//FRAME_DELAY)%4, 1.9)
 
 
