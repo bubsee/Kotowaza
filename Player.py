@@ -74,5 +74,9 @@ def draw(surface,frame, scale=1):     #chooses the image of the player based on 
         elif direction == "down":
             current_image = sprites.down_idle[frame]
 
+    shadow = pygame.Surface((20*scale, 8*scale), pygame.SRCALPHA)
+    pygame.draw.ellipse(shadow,(0,0,0,120),shadow.get_rect())
+    surface.blit(shadow,(player_x+4*scale,player_y+30*scale))
+
     current_image = pygame.transform.scale_by(current_image, scale)    #scale up the sprite
     surface.blit(current_image, (player_x, player_y)) #
