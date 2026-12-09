@@ -1,7 +1,7 @@
 import pygame
 import hitboxes
 import sprites
-from Settings import *
+from settings import *
 
 # whether idling or not
 idling = True

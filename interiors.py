@@ -1,14 +1,21 @@
-import Building_maps
+import building_maps
 import objects
 import pygame
-import Player
-import Interior_hitboxes
-from Settings import *
+import player
+import interior_hitboxes
+from settings import *
 i = 4
 
 def render(screen, building, hitboxes_showing):
     global i
-    chosen_map = getattr(Building_maps, building)
+    chosen_map = getattr(building_maps, building)
+
+    #------------controls-----------
+    for event in pygame.event.get():
+        if event.type == pygame.KEYDOWN:
+            if event.key == pygame.K_e:
+                player.building = None
+
 
     #-------------floor-------------
     for row_index, row in enumerate(chosen_map):
@@ -27,8 +34,8 @@ def render(screen, building, hitboxes_showing):
 
     #player animation
     keys = pygame.key.get_pressed()
-    Player.move(keys, Interior_hitboxes.movement_allowed)
-    Player.draw(screen,(i//FRAME_DELAY)%4, 1.9)
+    player.move(keys, interior_hitboxes.movement_allowed)
+    player.draw(screen, (i // FRAME_DELAY) % 4, 1.9)
 
 
     # ---------------decor-----------------
@@ -50,12 +57,10 @@ def render(screen, building, hitboxes_showing):
 
     # hitboxes
     if hitboxes_showing:
-        for wall in Interior_hitboxes.interior_hitboxes[building]:
+        for wall in interior_hitboxes.interior_hitboxes[building]:
             pygame.draw.rect(screen, (255, 0, 0), wall, 2)
 
-        pygame.draw.rect(
-            screen,
-            (255, 0, 0),
-            pygame.Rect(Player.player_x - 1, Player.player_y + 65, 50, 15),
-            2
-        )
+        pygame.draw.rect(screen, (255, 0, 0), pygame.Rect(player.player_x - 1, player.player_y + 65, 50, 15), 2
+                         )
+
+        pygame.draw.rect(screen, (0,255,0), (550, 550, 150, 50), 2)

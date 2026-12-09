@@ -1,14 +1,14 @@
 import pygame
-import Building_maps
+import building_maps
 import map
 import hitboxes
 import NPCs
 import village_objects
-import Text_popups
+import labels
 import entries
-import Player
+import player
 import route_mapping
-from Settings import *
+from settings import *
 
 frame = 0
 frame_counter = 0
@@ -19,15 +19,15 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     global frame, frame_counter, interactable_villager
 
     keys = pygame.key.get_pressed()
-    sprite_hitbox = Player.move(keys, hitboxes.movement_allowed)
+    sprite_hitbox = player.move(keys, hitboxes.movement_allowed)
 
 
     #villager interact
     if keys[pygame.K_f] and interactable_villager:
         print(f'interacted with {interactable_villager}')
 
-        Player.direction = interactable_villager.turn_to_face(Player.player_x, Player.player_y)
-        print(Player.direction)
+        player.direction = interactable_villager.turn_to_face(player.player_x, player.player_y)
+        print(player.direction)
         print(interactable_villager.direction)
 
     map.display_floor(background_surface)
@@ -38,7 +38,7 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
 
     village_objects.show_everything_under_sprite(background_surface)
 
-    Player.draw(background_surface,frame)
+    player.draw(background_surface, frame)
 
     #print(f'{Player.player_x+13.5},{Player.player_y+40}')  # debugging player coords
     #print(entries.check_entry(Player.player_x, Player.player_y))  # debugging entries of buildings
@@ -67,15 +67,15 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
 
 
 
-    building = entries.check_entry(Player.player_x, Player.player_y)
-    if building and hasattr(Building_maps, building):
+    building = entries.check_entry(player.player_x, player.player_y)
+    if building and hasattr(building_maps, building):
         if keys[pygame.K_e]:
-            Player.building = building
+            player.building = building
             if building == 'Home':
-                Player.player_x, Player.player_y = HOME_X, HOME_Y
-                Player.direction = HOME_INITIAL_DIRECTION
-                Player.idling = True
-        Text_popups.Label(screen, (Player.player_x+30, Player.player_y+40),  f'[E] Enter {building}')
+                player.player_x, player.player_y = HOME_X, HOME_Y
+                player.direction = HOME_INITIAL_DIRECTION
+                player.idling = True
+        labels.Label(screen, (player.player_x + 30, player.player_y + 40), f'[E] Enter {building}')
 
     #pygame.draw.circle(screen, (0, 0, 0), (Player.player_x+13.5, Player.player_y+40), 6, 6)
 
@@ -93,7 +93,7 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
         pygame.draw.rect(screen, (255, 0, 0), sprite_hitbox, 2)
 
     for villager in NPCs.NPCs:
-        if villager.close_by((Player.player_x, Player.player_y)):
+        if villager.close_by((player.player_x, player.player_y)):
             interactable_villager = villager
-            Text_popups.Label(screen,(villager.x, villager.y),'[F] interact')
+            labels.Label(screen, (villager.x, villager.y), '[F] interact')
     NPCs.update_villager_hitboxes(screen)

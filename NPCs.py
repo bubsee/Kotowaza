@@ -4,7 +4,7 @@ import map
 import sprites
 import random
 import entries
-from Settings import *
+from settings import *
 import route_mapping
 from objects import left_flag
 

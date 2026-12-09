@@ -14,7 +14,7 @@ import wave
 
 import pygame
 
-import Settings
+import settings
 
 
 WIDTH, HEIGHT = 128, 56
@@ -693,7 +693,7 @@ def run(*, sound: bool = True) -> None:
     if screen is None:
         raise RuntimeError("Open the Pygame display before starting the intro.")
     if _play(screen, sound=sound):
-        Settings.Run_Intro = False
+        settings.Run_Intro = False
         return
     pygame.quit()
     raise SystemExit(0)
@@ -703,7 +703,7 @@ if __name__ == "__main__":
     pygame.init()
     try:
         pygame.display.set_caption("Kotowaza")
-        pygame.display.set_mode((Settings.SCREEN_WIDTH, Settings.SCREEN_HEIGHT), pygame.RESIZABLE)
+        pygame.display.set_mode((settings.SCREEN_WIDTH, settings.SCREEN_HEIGHT), pygame.RESIZABLE)
         run()
     finally:
         pygame.quit()

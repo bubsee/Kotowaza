@@ -1,5 +1,5 @@
 import pygame
-from Settings import *
+from settings import *
 
 def take_row(row:int,file:str,pixel_file_dimensions:tuple):
     frame_height, frame_width = pixel_file_dimensions[1] // 4, pixel_file_dimensions[0] // 4

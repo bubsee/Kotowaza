@@ -1,5 +1,5 @@
 import pygame
-from Settings import *
+from settings import *
 
 def load(directory:str, dimensions):
     name = pygame.image.load(directory)

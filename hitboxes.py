@@ -3,7 +3,7 @@ import objects
 import map
 showing = False
 import list_of_hitboxes
-from Settings import *
+from settings import *
 
 #fucntion to add in details hitboxes
 def add(x, y, object):
