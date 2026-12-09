@@ -4,22 +4,19 @@ import player
 
 # Each building has its own furniture hitboxes
 interior_hitboxes = {
-    "Home": [
-        pygame.Rect(610,222,32,10),  # flower pot
-        #pygame.Rect(),  # bonsai
-    ],
+    "Home": {
+        "hitboxes": [
+            pygame.Rect(610,222,32,10),  # flower pot
+            #pygame.Rect(),  # bonsai
+        ],
+        "action boxes": [
+            pygame.Rect(550, 550, 150, 50),  # exit area
+        ]
+    },
 
-    "dojo": [
-    ],
-
-    "bell_tower": [
-    ],
-
-    "big_palace": [
-    ],
-
-    "small_palace": [
-    ],
+    "Dojo": {
+        "hitboxes": []
+    }
 }
 
 
