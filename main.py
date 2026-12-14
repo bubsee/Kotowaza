@@ -5,7 +5,7 @@ import objects
 import menu
 import player
 import kotowaza_intro
-import interiors
+import home
 import game_loop
 import controls
 import settings
@@ -35,7 +35,7 @@ while True:
         menu.run_notebook_screen(screen, settings.NOTEBOOK_OPEN, notebook_screenshot)
     elif player.building:
         screen.fill((0, 0, 0))
-        interiors.render(screen, player.building, settings.HITBOXES_SHOWING)
+        home.render(screen, player.building, settings.HITBOXES_SHOWING)
     else:
         game_loop.run(
             screen, background_surface, settings.HITBOXES_SHOWING, settings.PATHFINDING_SHOWING

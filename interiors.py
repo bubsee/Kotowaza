@@ -1,60 +1,70 @@
-import building_maps
-import objects
 import pygame
+import building_maps
 import player
-import interior_hitboxes
-from settings import *
-i = 4
 
-def render(screen, building, hitboxes_showing):
-    global i
-    chosen_map = getattr(building_maps, building)
+# Each building has its own furniture hitboxes
+interior_hitboxes = {
+    "Home": {
+        "entry coordinates": (838,567),
+        "exit box": (pygame.Rect(550, 550, 150, 50)),
+        "hitboxes": [
+            pygame.Rect(610,222,32,10),  # flower pot
+            #pygame.Rect(),  # bonsai
+        ],
+    },
 
-    #-------------floor-------------
-    for row_index, row in enumerate(chosen_map):
-        for column_index, item in enumerate(row):
-            if item == 1:
-                x = column_index * 75 + 25   #needs to be slightly offset to be central
-                y = row_index * 75
-                screen.blit(objects.house_floor_tile,(x,y))
-
-    #back wall
-    screen.blit(objects.home_back_wall, (382, 80))
-    # plant vase
-    screen.blit(objects.home_plant_vase, (608, 150))
-    #rug
-    screen.blit(objects.home_rug, (525, 350))
-
-    #player animation
-    keys = pygame.key.get_pressed()
-    player.move(keys, interior_hitboxes.movement_allowed)
-    player.draw(screen, (i // FRAME_DELAY) % 4, 1.9)
+    "Dojo": {
+        "entry coordinates": ...,
+        "exit box": ...,
+        "hitboxes": []
+    }
+}
 
 
-    # ---------------decor-----------------
-    # shoji door animation
-    increment = 3        #how long in between animations (how quickly animation plays)
-    wait = 20          #how long before animation starts
-    if i <= wait:
-        shoji = getattr(objects, f"home_open_shoji_frame_{1}")
-    elif i <= wait + 4*increment:
-        x = (i - (wait-increment))//increment
-        shoji = getattr(objects, f"home_open_shoji_frame_{x}")
-    else:
-        shoji = getattr(objects, f"home_open_shoji_frame_{5}")
-        shoji.set_alpha(255 - 4*(i - (wait + 5 * increment)))       #range is (0,255)
-    screen.blit(shoji, (526, 489))
-    i = i + 1
-    #screen.blit(objects.home_bonsai, (400,500))
+def movement_allowed(hitbox, new_x, new_y):
+    Building = player.building
+    chosen_map = getattr(building_maps, Building)
+    future_hitbox = pygame.Rect(new_x-1.9, new_y+34*1.9, 50,8)
 
+    corners = [[future_hitbox.left, future_hitbox.top],
+               [future_hitbox.right - 1, future_hitbox.top],
+               [future_hitbox.left, future_hitbox.bottom - 1],
+               [future_hitbox.right - 1, future_hitbox.bottom - 1]
+               ]
 
-    # hitboxes
-    if hitboxes_showing:
-        room_boxes = interior_hitboxes.interior_hitboxes[building]
-        for wall in room_boxes["hitboxes"]:
-            pygame.draw.rect(screen, (255, 0, 0), wall, 2)
+    #check that none of the sprites hitbox corners would be off the path
+    for vertice in corners:
+        col, row = (vertice[0] - 25) // 75, vertice[1] // 75
+        if not (0 <= row < len(chosen_map) and 0 <= col < len(chosen_map[row])):
+            return False
+        if chosen_map[row][col] != 1:
+            return False
 
-        pygame.draw.rect(screen, (255, 0, 0), pygame.Rect(player.player_x - 1, player.player_y + 65, 50, 15), 2)     #hitboxes
+    for item in interior_hitboxes[Building]["hitboxes"]:
+        if future_hitbox.colliderect(item):
+            return False
+    return True
 
-        for action_box in room_boxes.get("action boxes", ()):
-            pygame.draw.rect(screen, (0, 255, 0), action_box, 2)
+def exit_allowed(hitbox, new_x, new_y):
+    Building = player.building
+    chosen_map = getattr(building_maps, Building)
+    future_hitbox = pygame.Rect(new_x-1.9, new_y+34*1.9, 50,8)
+
+    corners = [[future_hitbox.left, future_hitbox.top],
+               [future_hitbox.right - 1, future_hitbox.top],
+               [future_hitbox.left, future_hitbox.bottom - 1],
+               [future_hitbox.right - 1, future_hitbox.bottom - 1]
+               ]
+
+    #check that none of the sprites hitbox corners would be off the path
+    for vertice in corners:
+        col, row = (vertice[0] - 25) // 75, vertice[1] // 75
+        if not (0 <= row < len(chosen_map) and 0 <= col < len(chosen_map[row])):
+            return False
+        if chosen_map[row][col] != 1:
+            return False
+
+    for item in interior_hitboxes[Building]["hitboxes"]:
+        if future_hitbox.colliderect(item):
+            return False
+    return True
