@@ -16,7 +16,6 @@ pygame.display.set_caption('Kotowaza')
 pygame.display.set_icon(objects.icon)
 screen = pygame.display.set_mode((SCREEN_WIDTH,SCREEN_HEIGHT), pygame.RESIZABLE)
 background_surface = pygame.Surface(screen.get_size())
-notebook_open = False
 conversation_open = False
 clock = pygame.time.Clock()
 
@@ -29,9 +28,9 @@ while True:
         kotowaza_intro.run()
         screen = pygame.display.get_surface()
         RUN_INTRO = False
-    elif notebook_open:
+    elif NOTEBOOK_OPEN:
         player.idling = True
-        menu.run_notebook_screen(screen, notebook_open, screenshot)
+        menu.run_notebook_screen(screen, NOTEBOOK_OPEN, screenshot)
     elif player.building:
         screen.fill((0, 0, 0))
         interiors.render(screen, player.building, HITBOXES_SHOWING)

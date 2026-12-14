@@ -2,15 +2,16 @@ import player
 import pygame
 import sys
 import menu
+from settings import *
 
 def run_controls(screen):
     for event in pygame.event.get():
         if event.type == pygame.KEYDOWN:
             # bind tab to notebook open
             if event.key == pygame.K_TAB:
-                notebook_open = not notebook_open
+                NOTEBOOK_OPEN = not NOTEBOOK_OPEN
                 menu.frame_pointer = 0
-                if notebook_open:
+                if NOTEBOOK_OPEN:
                     screenshot = screen.copy()
             # bind escape to close
             elif event.key == pygame.K_ESCAPE:
