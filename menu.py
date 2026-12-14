@@ -277,7 +277,7 @@ def _draw_person(surface, row):
 @lru_cache(maxsize=4)
 def _shade(size):
     surface = pygame.Surface(size, pygame.SRCALPHA)
-    surface.fill((25, 16, 18, 117))
+    surface.fill((25, 16, 18, 200))
     return surface
 
 

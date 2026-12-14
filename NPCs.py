@@ -121,7 +121,13 @@ class Villager:
                 #snap to node and remove from route when close enough
                 if relative_coordinates[0] **2 < VILLAGER_SPEED**2 and relative_coordinates[1] **2 < VILLAGER_SPEED**2:
                     self.x,self.y = target
+                    current_node = self.route[0]
                     self.route.remove(target)
+                    if self.route:
+                        next_node = self.route[0]
+                        self.blocked_edge = (next_node, current_node)
+                        print(self.blocked_edge)
+                        pathfinding.taken_edges.append(self.blocked_edge)
 
                 #movement and direction update
                 else:
@@ -248,13 +254,13 @@ def update(screen, notebook_open, sprite_hitbox):
 
 #villager instantiations  (needs tidying up)
 Arthur = Villager('bell tower', 'sprite_idle_sheet','sprite_walking_sheet', (27,48), name='Arthur')
-#Dean = Villager('dojo', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48),name='Dean')
-#James = Villager('tall palace', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48),name='James')
-#Rowan = Villager('tall house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Rowan')
-#Villagerno5 = Villager('food shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
-#Villagerno6 = Villager('shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
-#Lemonie = Villager('big house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Lemonie')
-#Olex = Villager('square house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Olex')
+Dean = Villager('dojo', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48),name='Dean')
+James = Villager('tall palace', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48),name='James')
+Rowan = Villager('tall house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Rowan')
+Villagerno5 = Villager('food shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
+Villagerno6 = Villager('shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
+Lemonie = Villager('big house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Lemonie')
+Olex = Villager('square house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Olex')
 
 
 def update_villager_hitboxes(screen):
