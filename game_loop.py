@@ -7,7 +7,7 @@ import village_objects
 import labels
 import entries
 import player
-import route_mapping
+import pathfinding
 from settings import *
 
 frame = 0
@@ -65,27 +65,15 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
 
         frame = frame % 4
 
-
-
-    building = entries.check_entry(player.player_x, player.player_y)
-    if building and hasattr(building_maps, building):
-        if keys[pygame.K_e]:
-            player.building = building
-            if building == 'Home':
-                player.player_x, player.player_y = HOME_X, HOME_Y
-                player.direction = HOME_INITIAL_DIRECTION
-                player.idling = True
-        labels.Label(screen, (player.player_x + 30, player.player_y + 40), f'[E] Enter {building}')
-
     #pygame.draw.circle(screen, (0, 0, 0), (Player.player_x+13.5, Player.player_y+40), 6, 6)
 
     ''''#shadow
     pygame.draw.ellipse(screen, (0, 0, 0), (Player.player_x + 13.5 - 10, Player.player_y + 40 - 2.5, 20, 5))'''
 
     if pathfinding_showing:
-        route_mapping.display_nodes(screen)
+        pathfinding.display_nodes(screen)
         #print(NPCs.Arthur.route)
-        route_mapping.display_route(screen, NPCs.Arthur.route, (NPCs.Arthur.x, NPCs.Arthur.y))
+        pathfinding.display_route(screen, NPCs.Arthur.route, (NPCs.Arthur.x, NPCs.Arthur.y))
 
     #hitboxes
     if hitboxes_showing:

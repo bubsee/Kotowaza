@@ -16,7 +16,6 @@ TILE_ZOOM = 25
 
 #Initial Player Positions
 MAIN_GAME_X, MAIN_GAME_Y = 838 ,585
-HOME_X, HOME_Y = 600, 505
 
 #Initial Player Directions
 MAIN_INITIAL_DIRECTION = 'down'

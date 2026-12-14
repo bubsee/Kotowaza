@@ -5,7 +5,7 @@ import sprites
 import random
 import entries
 from settings import *
-import route_mapping
+import pathfinding
 from objects import left_flag
 
 villagers = []
@@ -56,7 +56,7 @@ class Villager:
 
         self.make_sheets()
         #print(f'{entries.building_entries[self.start_building]}\n{self.end_point[0]}')
-        self.route = route_mapping.find_route(entries.building_entries[self.start_building],self.end_point[0])   #NEW function that returns a list of nodes to travel to
+        self.route = pathfinding.find_route(entries.building_entries[self.start_building],self.end_point[0])   #NEW function that returns a list of nodes to travel to
         self.name = name
         villagers.append(self)
 
@@ -79,7 +79,7 @@ class Villager:
             self.end_point = random.choice(stop_spots)
         stop_spots.remove(self.end_point)
 
-        self.route = route_mapping.find_route((self.x,self.y), self.end_point[0])   #NEW function that returns a list of nodes to travel to
+        self.route = pathfinding.find_route((self.x,self.y), self.end_point[0])   #NEW function that returns a list of nodes to travel to
         #print(f'end point = {self.end_point}')
         self.arrived = False
 

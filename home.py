@@ -3,8 +3,13 @@ import objects
 import pygame
 import player
 import interiors
+import labels
 from settings import *
 i = 4
+
+def reset_door_animation():
+    global i
+    i = 4
 
 def render(screen, building, hitboxes_showing):
     global i
@@ -47,10 +52,13 @@ def render(screen, building, hitboxes_showing):
     i = i + 1
     #screen.blit(objects.home_bonsai, (400,500))
 
+    if interiors.exit_allowed() and i > 130:
+        labels.Label(screen,(player.player_x+50,player.player_y+50),'[E] Exit')
+
 
     # hitboxes
     if hitboxes_showing:
-        room_boxes = interiors.interior_hitboxes[building]
+        room_boxes = interiors.buildings[building]
         for wall in room_boxes["hitboxes"]:
             pygame.draw.rect(screen, (255, 0, 0), wall, 2)
 

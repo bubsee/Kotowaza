@@ -1,6 +1,5 @@
 #-----libraries------
 import pygame
-import sys
 import objects
 import menu
 import player

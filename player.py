@@ -1,5 +1,6 @@
 import pygame
 import hitboxes
+import interiors
 import sprites
 from settings import *
 
@@ -11,8 +12,8 @@ building = STARTER_BUILDING
 if building == None:
     player_x, player_y = MAIN_GAME_X, MAIN_GAME_Y
     direction = MAIN_INITIAL_DIRECTION
-elif building == "Home":
-    player_x, player_y = HOME_X, HOME_Y
+else:
+    player_x, player_y = interiors.buildings[building]["inside spawn"]
     direction = HOME_INITIAL_DIRECTION
 
 frame = 0
