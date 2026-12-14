@@ -57,9 +57,11 @@ def render(screen, building, hitboxes_showing):
 
     # hitboxes
     if hitboxes_showing:
-        for wall in interior_hitboxes.interior_hitboxes[building]:
+        room_boxes = interior_hitboxes.interior_hitboxes[building]
+        for wall in room_boxes["hitboxes"]:
             pygame.draw.rect(screen, (255, 0, 0), wall, 2)
 
         pygame.draw.rect(screen, (255, 0, 0), pygame.Rect(player.player_x - 1, player.player_y + 65, 50, 15), 2)     #hitboxes
 
-        pygame.draw.rect(screen, (0,255,0), (550, 550, 150, 50), 2)
+        for action_box in room_boxes.get("action boxes", ()):
+            pygame.draw.rect(screen, (0, 255, 0), action_box, 2)

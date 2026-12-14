@@ -39,7 +39,7 @@ def movement_allowed(hitbox, new_x, new_y):
         if chosen_map[row][col] != 1:
             return False
 
-    for item in interior_hitboxes[f'{Building}']:
+    for item in interior_hitboxes[Building]["hitboxes"]:
         if future_hitbox.colliderect(item):
             return False
     return True
@@ -63,7 +63,7 @@ def exit_allowed(hitbox, new_x, new_y):
         if chosen_map[row][col] != 1:
             return False
 
-    for item in interior_hitboxes[f'{Building}']:
+    for item in interior_hitboxes[Building]["hitboxes"]:
         if future_hitbox.colliderect(item):
             return False
     return True
