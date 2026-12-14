@@ -2,27 +2,34 @@ import player
 import pygame
 import sys
 import menu
-from settings import *
+import settings
+import entries
 
-def run_controls(screen):
+def run_controls(screen, notebook_screenshot):
     for event in pygame.event.get():
         if event.type == pygame.KEYDOWN:
             # bind tab to notebook open
             if event.key == pygame.K_TAB:
-                NOTEBOOK_OPEN = not NOTEBOOK_OPEN
+                settings.NOTEBOOK_OPEN = not settings.NOTEBOOK_OPEN
                 menu.frame_pointer = 0
-                if NOTEBOOK_OPEN:
-                    screenshot = screen.copy()
+                if settings.NOTEBOOK_OPEN:
+                    notebook_screenshot = screen.copy()
             # bind escape to close
             elif event.key == pygame.K_ESCAPE:
                 pygame.quit()
                 sys.exit()
             # bind h to toggle hitboxes
             elif event.key == pygame.K_h:
-                HITBOXES_SHOWING = not HITBOXES_SHOWING
+                settings.HITBOXES_SHOWING = not settings.HITBOXES_SHOWING
             # bind n to toggle nodes
             elif event.key == pygame.K_n:
-                PATHFINDING_SHOWING = not PATHFINDING_SHOWING
+                settings.PATHFINDING_SHOWING = not settings.PATHFINDING_SHOWING
 
             elif event.key == pygame.K_e:
-                player.building = None
+                if player.building:
+                    player.building = None
+                else:
+                    if entries.check_entry(player.player_x, player.player_y):
+                        player.building = entries.check_entry(player.player_x,player.player_y)
+
+    return notebook_screenshot

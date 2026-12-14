@@ -10,13 +10,6 @@ def render(screen, building, hitboxes_showing):
     global i
     chosen_map = getattr(building_maps, building)
 
-    #------------controls-----------
-    for event in pygame.event.get():
-        if event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_e:
-                player.building = None
-
-
     #-------------floor-------------
     for row_index, row in enumerate(chosen_map):
         for column_index, item in enumerate(row):
