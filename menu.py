@@ -271,7 +271,7 @@ def _draw_person(surface, row):
     _text(surface, place, (231, 106), MUTED)
     pygame.draw.line(surface, RULE, (162, 142), (405, 142))
     _paragraph(surface, note, (162, 153), 237, color=MUTED)
-    _text(surface, "Sample villager note", (163, 190), MUTED, 9)
+    #_text(surface, "Sample villager note", (163, 190), MUTED, 9)
 
 
 @lru_cache(maxsize=4)

@@ -73,7 +73,9 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     if pathfinding_showing:
         pathfinding.display_nodes(screen)
         #print(NPCs.Arthur.route)
-        pathfinding.display_route(screen, NPCs.Arthur.route, (NPCs.Arthur.x, NPCs.Arthur.y))
+        pathfinding.display_route(
+            screen, NPCs.Arthur.route or [], (NPCs.Arthur.x, NPCs.Arthur.y)
+        )
 
     #hitboxes
     if hitboxes_showing:

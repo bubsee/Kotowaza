@@ -561,7 +561,7 @@ class TitleScreen:
             for col, glyph in enumerate(GLYPHS)
         }
         self.tinted_glyph = lru_cache(maxsize=3072)(self._tint)
-        self.stage = pygame.Surface(STAGE_SIZE).convert()
+        self.stage = pygame.Surface(STAGE_SIZE, depth=32)
         self.ink = pygame.Surface(STAGE_SIZE, pygame.SRCALPHA)
         self.blur = pygame.Surface(STAGE_SIZE, pygame.SRCALPHA)
         self.glow = pygame.Surface((120, 134), pygame.SRCALPHA)

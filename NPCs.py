@@ -53,6 +53,7 @@ class Villager:
         self.arrived = False
         self.is_tapping_foot = False
         self.wait_timer = 0
+        self.blocked_edge = None
 
         self.make_sheets()
         #print(f'{entries.building_entries[self.start_building]}\n{self.end_point[0]}')
@@ -107,7 +108,7 @@ class Villager:
                     self.wait_timer = 0
                     self.is_tapping_foot = False
 
-            elif self.route != []:
+            elif self.route:
                 #establish target as next node in route and define relative coordinates of target from current position
                 target = self.route[0]
                 relative_coordinates = target[0]-self.x , target[1]-self.y
@@ -123,6 +124,10 @@ class Villager:
                     self.x,self.y = target
                     current_node = self.route[0]
                     self.route.remove(target)
+                    if self.blocked_edge is not None:
+                        pathfinding.taken_edges.remove(self.blocked_edge)
+                        self.blocked_edge = None
+
                     if self.route:
                         next_node = self.route[0]
                         self.blocked_edge = (next_node, current_node)
@@ -238,17 +243,20 @@ def show_positions(screen, frame):
         screen.blit(current_image, (item[0][0], item[0][1]))
 
 def update(screen, notebook_open, sprite_hitbox):
-    ...
     for character in villagers:
         if character.sprite_is_in_the_way(sprite_hitbox):
             character.is_tapping_foot = True
         #else:
             #character.is_tapping_foot = False
 
-        if character.route == []:
+        if character.route is None:
+            character.route = pathfinding.find_route(
+                (character.x, character.y), character.end_point[0]
+            )
+        elif character.route == []:
             character.find_route()
-        else:
-            character.walk_to_destination(screen, notebook_open)
+
+        character.walk_to_destination(screen, notebook_open)
 
 
 
