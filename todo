@@ -1,6 +1,8 @@
 TODO:
 
 TODAYS MISSIONS
-- redesign villager pathfinding
+- make villagers only choose available paths
+- make villagers wait when no available paths
+- make sure villagers only choode unique waiting spots
 - reskin villagers
 - implement zoomed-in mode

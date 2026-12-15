@@ -1,5 +1,5 @@
 RUN_INTRO = False
-STARTER_BUILDING = 'Home'
+STARTER_BUILDING = None
 
 # Display Settings
 SCREEN_WIDTH = 1250

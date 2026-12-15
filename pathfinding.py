@@ -122,7 +122,8 @@ def find_route(start:tuple,end:tuple):
 
         #add its neighbours to open
         for neighbour in nodes[next_visited][1]:
-            if neighbour in visited:
+            candidate = (nodes[next_visited][0], nodes[neighbour][0])
+            if neighbour in visited or candidate in taken_edges:
                 continue
             tentative_g_score = g_score[next_visited] + (((nodes[next_visited][0][0]-nodes[neighbour][0][0])**2 + (nodes[next_visited][0][1]-nodes[neighbour][0][1])**2)**(1/2))
             if neighbour not in g_score or tentative_g_score < g_score[neighbour]:
