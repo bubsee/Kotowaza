@@ -3,6 +3,10 @@ TODO:
 TODAYS MISSIONS
 - make villagers only choose available paths
 - make villagers wait when no available paths
-- make sure villagers only choode unique waiting spots
+- make sure villagers only choose unique waiting spots
+- make villagers leave from places which arent inside their home
+- make villagers walk een when im in buildings
 - reskin villagers
+- make the door opening animation nto queue when spawning at home
 - implement zoomed-in mode
+- put atmospheric jungle in the game

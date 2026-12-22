@@ -8,7 +8,7 @@ import labels
 import entries
 import player
 import pathfinding
-from settings import *
+import settings
 
 frame = 0
 frame_counter = 0
@@ -18,6 +18,7 @@ interactable_villager = None
 def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     global frame, frame_counter, interactable_villager
 
+    settings.INITIAL_ENTRY = False
     keys = pygame.key.get_pressed()
     sprite_hitbox = player.move(keys, hitboxes.movement_allowed)
 
@@ -59,7 +60,7 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     #frame (for animations) incrementation
     frame_counter += 1
 
-    if frame_counter >= FRAME_DELAY:
+    if frame_counter >= settings.FRAME_DELAY:
         frame += 1
         frame_counter = 0
 

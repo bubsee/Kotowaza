@@ -4,7 +4,7 @@ import pygame
 import player
 import interiors
 import labels
-from settings import *
+import settings
 i = 4
 
 def reset_door_animation():
@@ -33,24 +33,27 @@ def render(screen, building, hitboxes_showing):
     #player animation
     keys = pygame.key.get_pressed()
     player.move(keys, interiors.movement_allowed)
-    player.draw(screen, (i // FRAME_DELAY) % 4, 1.9)
+    player.draw(screen, (i // settings.FRAME_DELAY) % 4, 1.9)
 
 
     # ---------------decor-----------------
     # shoji door animation
     increment = 3        #how long in between animations (how quickly animation plays)
     wait = 20          #how long before animation starts
-    if i <= wait:
-        shoji = getattr(objects, f"home_open_shoji_frame_{1}")
-    elif i <= wait + 4*increment:
-        x = (i - (wait-increment))//increment
-        shoji = getattr(objects, f"home_open_shoji_frame_{x}")
-    else:
-        shoji = getattr(objects, f"home_open_shoji_frame_{5}")
-        shoji.set_alpha(255 - 4*(i - (wait + 5 * increment)))       #range is (0,255)
-    screen.blit(shoji, (526, 489))
+
+    if not settings.INITIAL_ENTRY:
+        if i <= wait:
+            shoji = getattr(objects, f"home_open_shoji_frame_{1}")
+        elif i <= wait + 4*increment:
+            x = (i - (wait-increment))//increment
+            shoji = getattr(objects, f"home_open_shoji_frame_{x}")
+        else:
+            shoji = getattr(objects, f"home_open_shoji_frame_{5}")
+            shoji.set_alpha(255 - 4*(i - (wait + 5 * increment)))       #range is (0,255)
+        screen.blit(shoji, (526, 489))
+        #screen.blit(objects.home_bonsai, (400,500))
+
     i = i + 1
-    #screen.blit(objects.home_bonsai, (400,500))
 
     if interiors.exit_allowed() and i > 130:
         labels.Label(screen,(player.player_x+50,player.player_y+50),'[E] Exit')
