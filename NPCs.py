@@ -1,12 +1,14 @@
+import random
+from math import hypot
+
 import pygame
 import list_of_hitboxes
-import map
 import sprites
-import random
 import entries
 from settings import *
 import pathfinding
-from objects import left_flag
+
+ROUTE_RETRY_FRAMES = max(1, FPS_CAP // 4)
 
 villagers = []
 NPCs = []
@@ -25,10 +27,6 @@ when_blocked_phrases = [
     'Too busy to chat right now…'
 ]
 
-
-
-
-
 class Villager:
     def __init__(self, start_building: str, idle_spritesheet, walking_spritesheet, dimensions: tuple, name='Unnamed_villager'):
         NPCs.append(self)
@@ -40,156 +38,166 @@ class Villager:
         self.idle_sprite_sheet = pygame.image.load(f'img/sprites/{idle_spritesheet}.png')
         self.walking_sprite_sheet = pygame.image.load(f'img/sprites/{walking_spritesheet}.png')
 
-        #movement stuff
         self.start_building = start_building
-        self.x, self.y = entries.building_entries[start_building]     #fetch the coordinates of the start buiding's door
-        self.end_point = random.choice(stop_spots)    #choose random stop spot
-        self.hitbox = pygame.Rect(self.x - 10, self.y, 20, 8)
+        self.x, self.y = entries.building_entries[start_building]
+        self.hitbox = pathfinding.villager_hitbox((self.x, self.y))
         list_of_hitboxes.all_hitboxes.append(self.hitbox)
 
-
-        #print(map.grid[self.y // 25][self.x // 25])  #debugging start position
-        #self.at_home = True
+        self.end_point = None
+        self.route = []
         self.arrived = False
-        self.is_tapping_foot = False
+        self.is_tapping_foot = True
         self.wait_timer = 0
-        self.blocked_edge = None
+        self.segment_start = (self.x, self.y)
 
         self.make_sheets()
-        #print(f'{entries.building_entries[self.start_building]}\n{self.end_point[0]}')
-        self.route = pathfinding.find_route(entries.building_entries[self.start_building],self.end_point[0])   #NEW function that returns a list of nodes to travel to
         self.name = name
         villagers.append(self)
 
     def __repr__(self):
         return self.name
 
-    def redefine_hitbox(self):
-        if self.direction == 'down' or self.direction == 'up':
-            self.hitbox = pygame.Rect(self.x-10, self.y, 20, 8)
-        elif self.direction == 'left' or self.direction == 'right':
-            self.hitbox = pygame.Rect(self.x-10, self.y+4, 20, 8)
+    def choose_destination(self):
+        taken_spots = []
+        villager_hitboxes = []
+        for villager in villagers:
+            if villager is self:
+                continue
+            villager_hitboxes.append(villager.hitbox)
+            if villager.end_point is not None:
+                taken_spots.append(villager.end_point[0])
 
+        free_spots = []
+        for spot in stop_spots:
+            if spot != self.end_point and spot[0] not in taken_spots:
+                free_spots.append(spot)
+        random.shuffle(free_spots)
 
-    def find_route(self):
+        position = (self.x, self.y)
+        start_node = None
         if self.arrived:
-            x = self.end_point
-            self.end_point = random.choice(stop_spots)
-            stop_spots.append(x)
-        else:
-            self.end_point = random.choice(stop_spots)
-        stop_spots.remove(self.end_point)
+            start_node = self.end_point[3]
 
-        self.route = pathfinding.find_route((self.x,self.y), self.end_point[0])   #NEW function that returns a list of nodes to travel to
-        #print(f'end point = {self.end_point}')
-        self.arrived = False
+        # Try each free spot until we find a clear route.
+        for spot in free_spots:
+            end_position = spot[0]
+            end_node = spot[3]
+            route = pathfinding.find_route(
+                position, end_position, start_node, end_node, villager_hitboxes
+            )
+            if route is None:
+                continue
 
+            self.end_point = spot
+            self.route = route
+            self.arrived = False
+            self.segment_start = position
 
-    def sprite_is_in_the_way(self, sprite_future_hitbox)-> bool:
-        if self.direction == 'up':
-            future_hitbox = pygame.Rect(self.x-10, self.y-VILLAGER_SPEED, 20, 8)
-        elif self.direction == 'down':
-            future_hitbox = pygame.Rect(self.x-10, self.y+VILLAGER_SPEED, 20, 8)
-        elif self.direction == 'left':
-            future_hitbox = pygame.Rect(self.x-10-VILLAGER_SPEED, self.y + 4, 20, 8)
-        elif self.direction == 'right':
-            future_hitbox = pygame.Rect(self.x-10+VILLAGER_SPEED, self.y+4, 20, 8)
-
-        if future_hitbox.colliderect(sprite_future_hitbox):
+            # Save each stretch of road before this villager starts walking.
+            previous_point = position
+            for next_point in route:
+                pathfinding.taken_edges.append((previous_point, next_point))
+                previous_point = next_point
             return True
+
         return False
 
-    def walk_to_destination(self, screen, notebook_open):
+    def move_toward(self, target, sprite_hitbox):
+        x_difference = target[0] - self.x
+        y_difference = target[1] - self.y
+        distance = hypot(x_difference, y_difference)
+        if distance <= VILLAGER_SPEED:
+            next_position = target
+        else:
+            step = VILLAGER_SPEED / distance
+            next_x = self.x + x_difference * step
+            next_y = self.y + y_difference * step
+            next_position = (next_x, next_y)
 
-        if not notebook_open:
-            if self.is_tapping_foot:
-                self.wait_timer += 1
-                if self.wait_timer >= VILLAGER_WAIT_LENGTH:
-                    self.wait_timer = 0
-                    self.is_tapping_foot = False
+        # Check the space between here and the next step.
+        next_hitbox = pathfinding.villager_hitbox(next_position)
+        step_hitbox = self.hitbox.union(next_hitbox)
+        if step_hitbox.colliderect(sprite_hitbox):
+            return False
 
-            elif self.route:
-                #establish target as next node in route and define relative coordinates of target from current position
-                target = self.route[0]
-                relative_coordinates = target[0]-self.x , target[1]-self.y
+        for villager in villagers:
+            if villager is not self and step_hitbox.colliderect(villager.hitbox):
+                return False
 
-                #debugging block
-                '''print(f'route: {self.route}')
-                print(f'target coord: {target}')
-                print(f'relative coords: {relative_coordinates}')
-                print()'''
+        if abs(x_difference) > abs(y_difference):
+            if x_difference > 0:
+                self.direction = 'right'
+            else:
+                self.direction = 'left'
+        else:
+            if y_difference > 0:
+                self.direction = 'down'
+            else:
+                self.direction = 'up'
 
-                #snap to node and remove from route when close enough
-                if relative_coordinates[0] **2 < VILLAGER_SPEED**2 and relative_coordinates[1] **2 < VILLAGER_SPEED**2:
-                    self.x,self.y = target
-                    current_node = self.route[0]
-                    self.route.remove(target)
-                    if self.blocked_edge is not None:
-                        pathfinding.taken_edges.remove(self.blocked_edge)
-                        self.blocked_edge = None
+        self.x, self.y = next_position
+        self.hitbox.topleft = next_hitbox.topleft
 
-                    if self.route:
-                        next_node = self.route[0]
-                        self.blocked_edge = (next_node, current_node)
-                        print(self.blocked_edge)
-                        pathfinding.taken_edges.append(self.blocked_edge)
+        if next_position == target:
+            finished_edge = (self.segment_start, target)
+            pathfinding.taken_edges.remove(finished_edge)
+            self.route.pop(0)
+            self.segment_start = target
+        return True
 
-                #movement and direction update
-                else:
-                    if relative_coordinates[0] > 0:
-                        self.direction = 'right'
-                        self.x += VILLAGER_SPEED
-                    elif relative_coordinates[0] < 0:
-                        self.direction = 'left'
-                        self.x -= VILLAGER_SPEED
-                    if relative_coordinates[1] > 0:
-                        self.direction = 'down'
-                        self.y += VILLAGER_SPEED
-                    elif relative_coordinates[1] < 0:
-                        self.direction = 'up'
-                        self.y -= VILLAGER_SPEED
+    def update_movement(self, sprite_hitbox):
+        self.is_tapping_foot = True
+        if self.wait_timer:
+            self.wait_timer -= 1
+            return
 
+        if not self.route:
+            found_route = self.choose_destination()
+            if not found_route:
+                self.wait_timer = ROUTE_RETRY_FRAMES
+                return
 
-            #work out the frame of animation
-            self.frame_counter = (self.frame_counter + 1) % (10 * 4)  # Adjust 15 for speed
-            if self.frame_counter % 10 == 0:
-                self.frame = (self.frame + 1) % 4
+        if self.route:
+            next_point = self.route[0]
+            if self.move_toward(next_point, sprite_hitbox):
+                self.is_tapping_foot = False
 
-            #decide on which animation image to show
-            self.choose_image()
+        if not self.route:
+            self.arrived = True
+            self.is_tapping_foot = True
+            self.wait_timer = VILLAGER_WAIT_LENGTH
+            self.direction = self.end_point[1]
 
-            #draw sprite onto screen
-            screen.blit(self.current_image,(self.x - 13, self.y - 30))       #print sprite images
+    def walk_to_destination(self, screen, notebook_open, sprite_hitbox):
+        if notebook_open:
+            return
 
-            if self.route == []:
-                self.arrived = True
-                self.wait_timer = 0
-                self.is_tapping_foot = True
+        # self.update_movement(sprite_hitbox)
+        self.frame_counter = (self.frame_counter + 1) % (10 * 4)
+        if self.frame_counter % 10 == 0:
+            self.frame = (self.frame + 1) % 4
+
+        self.choose_image()
+        screen.blit(self.current_image, (self.x - 13, self.y - 30))
 
     def choose_image(self):
-        if self.is_tapping_foot:        #if idle
-            if self.end_point[1] == 'up':
-                self.direction = 'up'
-                self.current_image = self.up_idle[self.frame]
-            elif self.end_point[1] == 'down':
-                self.direction = 'down'
-                self.current_image = self.down_idle[self.frame]
-            elif self.end_point[1] == 'left':
-                self.direction = 'left'
-                self.current_image = self.left_idle[self.frame]
-            elif self.end_point[1] == 'right':
-                self.direction = 'right'
-                self.current_image = self.right_idle[self.frame]
+        if self.direction == 'down':
+            idle_frames = self.down_idle
+            walking_frames = self.down_run
+        elif self.direction == 'up':
+            idle_frames = self.up_idle
+            walking_frames = self.up_run
+        elif self.direction == 'left':
+            idle_frames = self.left_idle
+            walking_frames = self.left_run
+        elif self.direction == 'right':
+            idle_frames = self.right_idle
+            walking_frames = self.right_run
 
-        else:                           #if walking
-            if self.direction == 'up':
-                self.current_image = self.up_run[self.frame]
-            elif self.direction == 'down':
-                self.current_image = self.down_run[self.frame]
-            elif self.direction == 'left':
-                self.current_image = self.left_run[self.frame]
-            elif self.direction == 'right':
-                self.current_image = self.right_run[self.frame]
+        if self.is_tapping_foot:
+            self.current_image = idle_frames[self.frame]
+        else:
+            self.current_image = walking_frames[self.frame]
 
     def make_sheets(self):
         self.down_run = sprites.take_row(0, 'walking', (311, 601))
@@ -216,18 +224,19 @@ class Villager:
             return 'right'
 
 
-stop_spots = [  #format: [coords, direction]          #needs reworking
-    [(335.5,380),'up', 'bridge'],# on the bridge
-    [(116.5,337),'down', 'gate'],# under the gate
-    [(890.5,313),'down', 'bell tower'],# by the bell tower                 ERROR
-    [(287.5,613),'up', 'fish box'],# by the fish box                     ERROR
-    [(383.5,619),'up', 'fish shop'],# by the fish shop                ERROR
-    [(443.5,634),'up', 'main shop'],# by the main shop                ERROR
-    [(119.5,610),'left', 'bottom corner'],# by the bottom corner
-    [(1208.5,487),'down', 'dojo'],# by the dojo
-    [(638.5,616),'right', 'tree'],# by the tree
-
+# Each entry has coordinates, a facing direction, a label, and a road waypoint.
+stop_spots = [
+    ((335.5, 372), 'up', 'bridge', '6'),
+    ((116.5, 337), 'down', 'gate', '3'),
+    ((890.5, 313), 'down', 'bell tower', 'L'),
+    ((287.5, 613), 'up', 'fish box', '4'),
+    ((383.5, 619), 'up', 'fish shop', '4'),
+    ((443.5, 626), 'up', 'main shop', '5'),
+    ((119.5, 610), 'left', 'bottom corner', 'F'),
+    ((1208.5, 487), 'down', 'dojo', 'M'),
+    ((638.5, 653), 'right', 'tree', 'O'),
 ]
+
 
 def show_positions(screen, frame):
     for item in stop_spots:
@@ -244,20 +253,7 @@ def show_positions(screen, frame):
 
 def update(screen, notebook_open, sprite_hitbox):
     for character in villagers:
-        if character.sprite_is_in_the_way(sprite_hitbox):
-            character.is_tapping_foot = True
-        #else:
-            #character.is_tapping_foot = False
-
-        if character.route is None:
-            character.route = pathfinding.find_route(
-                (character.x, character.y), character.end_point[0]
-            )
-        elif character.route == []:
-            character.find_route()
-
-        character.walk_to_destination(screen, notebook_open)
-
+        character.walk_to_destination(screen, notebook_open, sprite_hitbox)
 
 
 #villager instantiations  (needs tidying up)
@@ -269,10 +265,3 @@ Villagerno5 = Villager('food shop', 'sprite_idle_sheet','sprite_walking_sheet', 
 Villagerno6 = Villager('shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
 Lemonie = Villager('big house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Lemonie')
 Olex = Villager('square house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Olex')
-
-
-def update_villager_hitboxes(screen):
-    for NPC in NPCs:
-        list_of_hitboxes.all_hitboxes.remove(NPC.hitbox)
-        NPC.redefine_hitbox()
-        list_of_hitboxes.all_hitboxes.append(NPC.hitbox)

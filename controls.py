@@ -3,7 +3,6 @@ import pygame
 import sys
 import menu
 import settings
-import entries
 import interiors
 import home
 
@@ -43,12 +42,13 @@ def run_controls(screen, notebook_screenshot):
                     player.building = None
                     player.direction = 'down'
                 #entrance
-                else:
-                    if entries.check_entry(player.player_x, player.player_y):
-                        player.building = entries.check_entry(player.player_x,player.player_y)
-                        player.player_x, player.player_y = (interiors.buildings[player.building]['inside spawn'])
+                elif not player.building:
+                    entrance = interiors.entrance_at(player.player_x, player.player_y)
+                    if entrance:
+                        player.building = entrance
+                        player.player_x, player.player_y = interiors.buildings[entrance]['inside spawn']
                         player.direction = 'up'
-                        if player.building == 'Home':
+                        if entrance == 'Home':
                             home.reset_door_animation()
 
     return notebook_screenshot

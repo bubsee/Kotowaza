@@ -1,5 +1,5 @@
 import pygame
-import NPCs
+
 def coordinate_to_matrix(x,y):
     row = y//25
     column = x//25
@@ -24,7 +24,7 @@ nodes = {
     'O': [(640,640),('P','H')],
     'P': [(640,470),('O','C','V')],
     'Q': [(550,415), ('B','C','R')],
-    'R': [(550,385),('Q', 'S', '3')],
+    'R': [(550,385),('Q', 'S', '6')],
     'S': [(610,330),('R', 'T', 'K')],
     'T': [(640,330),('S','U', 'K')],
     'U': [(700,385),('T','W','V')],
@@ -35,15 +35,38 @@ nodes = {
     'Z': [(1085,415), ('Y','E', '2')],
     '1': [(1085, 187), ('Y', 'A')],
     '2': [(1085, 500), ('I', 'Z', 'M')],
-    '3': [(137.5, 385), ('N','B','R')],
+    '3': [(137.5, 385), ('N', 'B', '6')],
     '4': [(340, 640), ('G','5')],
-    '5': [(480, 640), ('4','H')]
+    '5': [(480, 640), ('4','H')],
+    '6': [(335.5, 385), ('3', 'R')]
 }
 
 
-taken_edges = [   #AB means a to b is taken (not necessarily b to a)
+# Each edge holds the start and end coordinates of a stretch of road.
+taken_edges = []
 
-]
+
+def villager_hitbox(point):
+    x, y = point
+    return pygame.Rect(x - 10, y, 20, 12)
+
+
+def segment_bounds(start, end):
+    start_hitbox = villager_hitbox(start)
+    end_hitbox = villager_hitbox(end)
+    return start_hitbox.union(end_hitbox)
+
+
+def segment_is_clear(start, end, blocked_hitboxes):
+    if start == end:
+        return True
+
+    road_hitbox = segment_bounds(start, end)
+    for hitbox in blocked_hitboxes:
+        if road_hitbox.colliderect(hitbox):
+            return False
+    return True
+
 
 def display_nodes(screen):
     for node in nodes:
@@ -62,75 +85,97 @@ def edge(screen,node_1,node_2):
 
 
 
-def find_route(start:tuple,end:tuple):
-    #print(f'unsnapped start: {start}')
-    #print(f'unsnapped end: {end}')
-    #find node which is closest to starting coordinate
-    total = 1000000000000
+def squared_distance(start, end):
+    x_difference = end[0] - start[0]
+    y_difference = end[1] - start[1]
+    return x_difference ** 2 + y_difference ** 2
+
+
+def nearest_node(point):
+    closest_node = None
+    closest_distance = float('inf')
     for node in nodes:
-        distance = ((start[0]-nodes[node][0][0])**2 + (start[1]-nodes[node][0][1])**2)
-        if distance < total:
-            total = distance
-            start_node = node
+        node_position = nodes[node][0]
+        distance = squared_distance(point, node_position)
+        if distance < closest_distance:
+            closest_distance = distance
+            closest_node = node
+    return closest_node
 
-    #find node which is closest to end coordinate
-    total = 1000000000000
-    for node in nodes:
-        distance = ((end[0] - nodes[node][0][0]) ** 2 + (end[1] - nodes[node][0][1]) ** 2)
-        if distance < total:
-            total = distance
-            end_node = node
 
-    start = nodes[start_node][0]
-    end = nodes[end_node][0]
+def find_route(start: tuple, end: tuple, start_node=None, end_node=None, blockers=()):
+    if not start_node:
+        start_node = nearest_node(start)
+    if not end_node:
+        end_node = nearest_node(end)
+    first_waypoint = nodes[start_node][0]
+    last_waypoint = nodes[end_node][0]
 
-    #print(f'snapped start: {start}')
-    #print(f'snapped end: {end}')
+    # Check both villagers standing in the way and roads they have claimed.
+    blocked_hitboxes = list(blockers)
+    for edge_start, edge_end in taken_edges:
+        blocked_hitboxes.append(segment_bounds(edge_start, edge_end))
 
-    #A* algorithm
-    #A* algorithm
+    if not segment_is_clear(start, first_waypoint, blocked_hitboxes):
+        return None
+    if not segment_is_clear(last_waypoint, end, blocked_hitboxes):
+        return None
+
     came_from = {}
     open_nodes = [start_node]
     g_score = {start_node: 0}
     visited = []
 
     while open_nodes:
-        #select next open node to visit
-        total = 10000000000
+        # Pick the next node using distance so far plus distance to the end.
+        smallest_score = float('inf')
         for node in open_nodes:
-            heuristic = ((end[0]-nodes[node][0][0])**2 + (end[1]-nodes[node][0][1])**2)**(1/2)
-            f_score = g_score[node] + heuristic
-            if f_score < total:
-                total = f_score
-                next_visited = node
+            node_position = nodes[node][0]
+            distance_to_end = squared_distance(node_position, last_waypoint) ** 0.5
+            f_score = g_score[node] + distance_to_end
+            if f_score < smallest_score:
+                smallest_score = f_score
+                current_node = node
 
-        #check if destination has been reached
-        if next_visited == end_node:
+        if current_node == end_node:
             route = [end_node]
             while route[-1] in came_from:
                 route.append(came_from[route[-1]])
             route.reverse()
-            #print()
-            #for node in route:
-                #print(node)
 
-            return [nodes[node][0] for node in route]
+            waypoints = []
+            for node in route:
+                waypoints.append(nodes[node][0])
 
-        #move it into visited, and remove it from open
-        open_nodes.remove(next_visited)
-        visited.append(next_visited)
+            # Walk all the way to the stop after reaching its road waypoint.
+            if last_waypoint != end:
+                waypoints.append(end)
+            if first_waypoint == start:
+                waypoints.pop(0)
+            return waypoints
 
-        #add its neighbours to open
-        for neighbour in nodes[next_visited][1]:
-            candidate = (nodes[next_visited][0], nodes[neighbour][0])
-            if neighbour in visited or candidate in taken_edges:
+        open_nodes.remove(current_node)
+        visited.append(current_node)
+
+        current_position = nodes[current_node][0]
+        for neighbour in nodes[current_node][1]:
+            if neighbour in visited:
                 continue
-            tentative_g_score = g_score[next_visited] + (((nodes[next_visited][0][0]-nodes[neighbour][0][0])**2 + (nodes[next_visited][0][1]-nodes[neighbour][0][1])**2)**(1/2))
-            if neighbour not in g_score or tentative_g_score < g_score[neighbour]:
-                came_from[neighbour] = next_visited
-                g_score[neighbour] = tentative_g_score
+
+            neighbour_position = nodes[neighbour][0]
+            if not segment_is_clear(current_position, neighbour_position, blocked_hitboxes):
+                continue
+
+            road_length = squared_distance(current_position, neighbour_position) ** 0.5
+            new_score = g_score[current_node] + road_length
+            if neighbour not in g_score or new_score < g_score[neighbour]:
+                came_from[neighbour] = current_node
+                g_score[neighbour] = new_score
                 if neighbour not in open_nodes:
                     open_nodes.append(neighbour)
+
+    return None
+
 
 def display_route(screen,route:list, NPC_coords:tuple):
     for i in range(len(route)):

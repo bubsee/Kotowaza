@@ -1,5 +1,6 @@
 import pygame
 import building_maps
+import entries
 import player
 
 # Each building has its own furniture hitboxes
@@ -16,6 +17,15 @@ buildings = {
     "Dojo": {
     }
 }
+
+
+def entrance_at(player_x, player_y):
+    building = entries.check_entry(player_x, player_y)
+    room = buildings.get(building)
+    required_fields = {'inside spawn', 'outside spawn', 'exit box', 'hitboxes'}
+    if room and required_fields <= room.keys() and hasattr(building_maps, building):
+        return building
+    return None
 
 
 def movement_allowed(hitbox, new_x, new_y):

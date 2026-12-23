@@ -1,11 +1,10 @@
 import pygame
-import building_maps
 import map
 import hitboxes
 import NPCs
 import village_objects
 import labels
-import entries
+import interiors
 import player
 import pathfinding
 import settings
@@ -87,4 +86,8 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
         if villager.close_by((player.player_x, player.player_y)):
             interactable_villager = villager
             labels.Label(screen, (villager.x, villager.y), '[F] interact')
-    NPCs.update_villager_hitboxes(screen)
+
+    entrance = interiors.entrance_at(player.player_x, player.player_y)
+    if entrance:
+        label_position = (player.player_x + 30, player.player_y + 40)
+        labels.Label(screen, label_position, f'[E] Enter {entrance}')
