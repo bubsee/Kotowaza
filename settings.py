@@ -1,5 +1,5 @@
 RUN_INTRO = False
-STARTER_BUILDING = 'Home'
+STARTER_BUILDING = None
 INITIAL_ENTRY = bool(STARTER_BUILDING)
 
 # Display Settings
