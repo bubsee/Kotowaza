@@ -200,15 +200,15 @@ class Villager:
             self.current_image = walking_frames[self.frame]
 
     def make_sheets(self):
-        self.down_run = sprites.take_row(0, 'walking', (311, 601))
-        self.up_run = sprites.take_row(1, 'walking', (311, 601))
-        self.left_run = sprites.take_row(2, 'walking', (311, 601))
-        self.right_run = sprites.take_row(3, 'walking', (311, 601))
+        self.down_run = sprites.take_row(0,'arthur_walk', (311, 601))
+        self.up_run = sprites.take_row(1,'arthur_walk', (311, 601))
+        self.left_run = sprites.take_row(2,'arthur_walk', (311, 601))
+        self.right_run = sprites.take_row(3,'arthur_walk', (311, 601))
 
-        self.down_idle = sprites.take_row(0, 'idle', (316, 643))
-        self.up_idle = sprites.take_row(1, 'idle', (316, 643))
-        self.left_idle = sprites.take_row(2, 'idle', (316, 643))
-        self.right_idle = sprites.take_row(3, 'idle', (316, 643))
+        self.down_idle = sprites.take_row(0, 'arthur_idle', (316, 643))
+        self.up_idle = sprites.take_row(1, 'arthur_idle', (316, 643))
+        self.left_idle = sprites.take_row(2, 'arthur_idle', (316, 643))
+        self.right_idle = sprites.take_row(3, 'arthur_idle', (316, 643))
 
     def close_by(self, sprite_coords:tuple)->bool:   #checks if the player is near a villager
         if (self.x > sprite_coords[0] - 30 and self.x <sprite_coords[0] + 60) and (self.y > sprite_coords[1] - 30 and self.y < sprite_coords[1] + 60):

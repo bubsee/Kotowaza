@@ -55,25 +55,24 @@ def move(keys, collision_check):       #decides how the sprite will move based o
 
     return pygame.Rect(player_x + 1, player_y + 34, SPRITE_WIDTH - 2, 8)         #moves the player based on input
 def draw(surface,frame, scale=1):     #chooses the image of the player based on frame, and key inputs for direction
-    # CUT your sprite selection and blitting lines from main.py and PASTE them here:
-    if not idling:
+    if not idling:    #i.e walking
         if direction == "left":
-            current_image = sprites.left_run[frame]
+            current_image = sprites.take_row(2,'player_walk',(311,601))[frame]
         elif direction == "right":
-            current_image = sprites.right_run[frame]
+            current_image = sprites.take_row(3,'player_walk',(311,601))[frame]
         elif direction == "up":
-            current_image = sprites.up_run[frame]
+            current_image = sprites.take_row(1,'player_walk',(311,601))[frame]
         elif direction == "down":
-            current_image = sprites.down_run[frame]
-    else:
+            current_image = sprites.take_row(0,'player_walk',(311,601))[frame]
+    else:            #i.e idling
         if direction == "left":
-            current_image = sprites.left_idle[frame]
+            current_image = sprites.take_row(2,'player_idle',(316,643))[frame]
         elif direction == "right":
-            current_image = sprites.right_idle[frame]
+            current_image = sprites.take_row(3,'player_idle',(316,643))[frame]
         elif direction == "up":
-            current_image = sprites.up_idle[frame]
+            current_image = sprites.take_row(1,'player_idle',(316,643))[frame]
         elif direction == "down":
-            current_image = sprites.down_idle[frame]
+            current_image = sprites.take_row(0,'player_idle',(316,643))[frame]
 
     shadow = pygame.Surface((20*scale, 8*scale), pygame.SRCALPHA)
     pygame.draw.ellipse(shadow,(0,0,0,120),shadow.get_rect())
