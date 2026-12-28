@@ -241,13 +241,13 @@ stop_spots = [
 def show_positions(screen, frame):
     for item in stop_spots:
         if item[1] == 'up':
-            current_image = sprites.up_idle[frame]
+            current_image = sprites.take_row(1,'player_idle',(316,643))[0]
         elif item[1] == 'down':
-            current_image = sprites.down_idle[frame]
+            current_image = sprites.take_row(0,'player_idle',(316,643))[0]
         elif item[1] == 'left':
-            current_image = sprites.left_idle[frame]
-        elif item[1] == 'right':
-            current_image = sprites.right_idle[frame]
+            current_image = sprites.take_row(2,'player_idle',(316,643))[0]
+        else: #item[1] == 'right':
+            current_image = sprites.take_row(3,'player_idle',(316,643))[0]
             
         screen.blit(current_image, (item[0][0], item[0][1]))
 
