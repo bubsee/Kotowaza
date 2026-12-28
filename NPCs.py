@@ -229,7 +229,7 @@ stop_spots = [
     ((335.5, 372), 'up', 'bridge', '6'),
     ((116.5, 337), 'down', 'gate', '3'),
     ((890.5, 313), 'down', 'bell tower', 'L'),
-    ((287.5, 613), 'up', 'fish box', '4'),
+    ((287.5, 613), 'up', 'fish box', '7'),
     ((383.5, 619), 'up', 'fish shop', '4'),
     ((443.5, 626), 'up', 'main shop', '5'),
     ((119.5, 610), 'left', 'bottom corner', 'F'),
