@@ -51,11 +51,11 @@ def run_controls(screen, notebook_screenshot):
                         if entrance == 'Home':
                             home.reset_door_animation()
 
-            elif event.key == pygame.K_t and player.building == None and not settings.NOTEBOOK_OPEN:
+            '''elif event.key == pygame.K_t and player.building == None and not settings.NOTEBOOK_OPEN:
                 if settings.ZOOM_FACTOR == 1:
                     settings.ZOOM_FACTOR = 2
                 else:
-                    settings.ZOOM_FACTOR = 1
+                    settings.ZOOM_FACTOR = 1'''
 
 
     return notebook_screenshot

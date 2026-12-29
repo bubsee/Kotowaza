@@ -14,6 +14,14 @@ frame_counter = 0
 
 interactable_villager = None
 
+def map_to_screen(position, camera, screen):     #used to place labels correctly after zooms
+    x, y = position
+    scale_x = screen.get_width() / camera.width
+    scale_y = screen.get_height() / camera.height
+    screen_x = round((x - camera.x) * scale_x)
+    screen_y = round((y - camera.y) * scale_y)
+    return screen_x, screen_y
+
 def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     global frame, frame_counter, interactable_villager
 
@@ -93,9 +101,11 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     for villager in NPCs.NPCs:
         if villager.close_by((player.player_x, player.player_y)):
             interactable_villager = villager
-            labels.Label(screen, (villager.x, villager.y), '[F] interact')
+            label_position = map_to_screen((villager.x, villager.y), zoom_camera, screen)  #makes sure it looks good after zooms
+            labels.Label(screen, label_position, '[F] interact')
 
     entrance = interiors.entrance_at(player.player_x, player.player_y)
     if entrance:
-        label_position = (player.player_x + 30, player.player_y + 40)
+        entrance_position = (player.player_x + 30, player.player_y + 40)
+        label_position = map_to_screen(entrance_position, zoom_camera, screen)
         labels.Label(screen, label_position, f'[E] Enter {entrance}')

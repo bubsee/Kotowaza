@@ -12,6 +12,7 @@
 # TODO: interiors
 # TODO: make villagers walk even when I'm in buildings
 # TODO: add more villagers
+# TODO: rewrite menu
 # TODO: design storyline
 # TODO: implement storyline
 # TODO: implement tutorial
