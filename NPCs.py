@@ -32,11 +32,10 @@ class Villager:
         NPCs.append(self)
         #animation stuff
         self.direction = 'down'
-        self.frame = 0    #pointer
-        self.frame_counter = 0     #counter
+        self.frame = 0    #frame counter (moves slower than the overall counter and only goes 1-4)
+        self.frame_counter = 0     #overall counter
         self.current_image = None
-        self.idle_sprite_sheet = pygame.image.load(f'img/sprites/{idle_spritesheet}.png')
-        self.walking_sprite_sheet = pygame.image.load(f'img/sprites/{walking_spritesheet}.png')
+        self.name = name
 
         self.start_building = start_building
         self.x, self.y = entries.building_entries[start_building]
@@ -200,22 +199,22 @@ class Villager:
             self.current_image = walking_frames[self.frame]
 
     def make_sheets(self):
-        self.down_run = sprites.take_row(0,'arthur_walk', (311, 601))
-        self.up_run = sprites.take_row(1,'arthur_walk', (311, 601))
-        self.left_run = sprites.take_row(2,'arthur_walk', (311, 601))
-        self.right_run = sprites.take_row(3,'arthur_walk', (311, 601))
+        self.down_run = sprites.take_row(0,f'{self.name}_walk', (311, 601))
+        self.up_run = sprites.take_row(1,f'{self.name}_walk', (311, 601))
+        self.left_run = sprites.take_row(2,f'{self.name}_walk', (311, 601))
+        self.right_run = sprites.take_row(3,f'{self.name}_walk', (311, 601))
 
-        self.down_idle = sprites.take_row(0, 'arthur_idle', (316, 643))
-        self.up_idle = sprites.take_row(1, 'arthur_idle', (316, 643))
-        self.left_idle = sprites.take_row(2, 'arthur_idle', (316, 643))
-        self.right_idle = sprites.take_row(3, 'arthur_idle', (316, 643))
+        self.down_idle = sprites.take_row(0, f'{self.name}_idle', (316, 643))
+        self.up_idle = sprites.take_row(1, f'{self.name}_idle', (316, 643))
+        self.left_idle = sprites.take_row(2, f'{self.name}_idle', (316, 643))
+        self.right_idle = sprites.take_row(3, f'{self.name}_idle', (316, 643))
 
     def close_by(self, sprite_coords:tuple)->bool:   #checks if the player is near a villager
         if (self.x > sprite_coords[0] - 30 and self.x <sprite_coords[0] + 60) and (self.y > sprite_coords[1] - 30 and self.y < sprite_coords[1] + 60):
             return True
         return False
 
-    def turn_to_face(self, player_x, player_y):       #called when a conversation is initiated
+    def turn_to_face(self, player_x, player_y):  #called when a conversation is initiated   NEEDS FIXING
         if player_x > (self.x):
             self.direction = 'right'
             return 'left'
@@ -257,10 +256,10 @@ def update(screen, notebook_open, sprite_hitbox):
 
 #villager instantiations  (needs tidying up)
 Arthur = Villager('bell tower', 'sprite_idle_sheet','sprite_walking_sheet', (27,48), name='Arthur')
-Dean = Villager('dojo', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48),name='Dean')
-James = Villager('tall palace', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48),name='James')
-Rowan = Villager('tall house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Rowan')
+Dean = Villager('dojo', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48))
+James = Villager('tall palace', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48))
+Rowan = Villager('tall house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
 Villagerno5 = Villager('food shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
 Villagerno6 = Villager('shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
-Lemonie = Villager('big house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Lemonie')
-Olex = Villager('square house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48),name='Olex')
+Lemonie = Villager('big house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
+Olex = Villager('square house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
