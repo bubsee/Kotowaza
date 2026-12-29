@@ -19,7 +19,7 @@ else:
 frame = 0
 frame_counter = 0
 
-def move(keys, collision_check):       #decides how the sprite will move based on key inputs
+def move(keys, collision_check, speed_multiplier=1):       #decides how the sprite will move based on key inputs
     global player_x, player_y, direction, idling
 
     new_x, new_y = player_x, player_y
@@ -27,19 +27,19 @@ def move(keys, collision_check):       #decides how the sprite will move based o
     # -------- Movement input --------
     if keys[pygame.K_LEFT] or keys[pygame.K_a]:
         direction = "left"
-        new_x -= PLAYER_SPEED
+        new_x -= PLAYER_SPEED * speed_multiplier
 
     elif keys[pygame.K_RIGHT] or keys[pygame.K_d]:
         direction = "right"
-        new_x += PLAYER_SPEED
+        new_x += PLAYER_SPEED * speed_multiplier
 
     elif keys[pygame.K_UP] or keys[pygame.K_w]:
         direction = "up"
-        new_y -= PLAYER_SPEED
+        new_y -= PLAYER_SPEED * speed_multiplier
 
     elif keys[pygame.K_DOWN] or keys[pygame.K_s]:
         direction = "down"
-        new_y += PLAYER_SPEED
+        new_y += PLAYER_SPEED * speed_multiplier
 
     # -------- Collision detection --------
     sprite_hitbox = pygame.Rect(

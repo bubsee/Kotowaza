@@ -13,7 +13,8 @@ import settings
 pygame.init()
 pygame.display.set_caption('Kotowaza')
 pygame.display.set_icon(objects.icon)
-screen = pygame.display.set_mode((settings.SCREEN_WIDTH, settings.SCREEN_HEIGHT), pygame.RESIZABLE)
+screen = pygame.display.set_mode((settings.SCREEN_WIDTH, settings.SCREEN_HEIGHT), pygame.SCALED)
+pygame.display.toggle_fullscreen()
 background_surface = pygame.Surface(screen.get_size())
 notebook_screenshot = screen.copy() if settings.NOTEBOOK_OPEN else None
 run_intro = settings.RUN_INTRO

@@ -257,7 +257,7 @@ def update(screen, notebook_open, sprite_hitbox):
 #villager instantiations  (needs tidying up)
 Arthur = Villager('bell tower', 'sprite_idle_sheet','sprite_walking_sheet', (27,48), name='Arthur')
 Dean = Villager('dojo', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48))
-James = Villager('tall palace', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48))
+James = Villager('tall palace', 'sprite_idle_sheet', 'sprite_walking_sheet', (27, 48), name='James')
 Rowan = Villager('tall house', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
 Villagerno5 = Villager('food shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))
 Villagerno6 = Villager('shop', 'sprite_idle_sheet','sprite_walking_sheet', (27,48))

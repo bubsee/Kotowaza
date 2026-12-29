@@ -54,7 +54,15 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
     village_objects.show_everything_over_sprite(background_surface)
 
 
-    screen.blit(background_surface, (0, 0))
+    width, height = background_surface.get_size()
+
+    zoom_camera = pygame.Rect(0, 0, width // settings.ZOOM_FACTOR, height // settings.ZOOM_FACTOR)
+    zoom_camera.center = sprite_hitbox.center
+    zoom_camera.clamp_ip(background_surface.get_rect())     #clamp_ip makes sure when the map hits the edge it doesnt move anymorer
+
+    view = background_surface.subsurface(zoom_camera)
+    zoomed_view = pygame.transform.scale(view, screen.get_size())
+    screen.blit(zoomed_view, (0, 0))
 
     #frame (for animations) incrementation
     frame_counter += 1
