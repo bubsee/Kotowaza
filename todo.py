@@ -2,10 +2,15 @@
 
 # DONE: make villagers only choose available paths
 # DONE: make villagers wait when no available paths
-# TODO: make sure villagers only choose unique waiting spots
-# TODO: make villagers leave from places which arent inside their home
-# TODO: make villagers walk een when im in buildings
+# DONE: make sure villagers only choose unique waiting spots
+# DONE: make villagers leave from places which arent inside their home
+# DONE: make the door opening animation only queue when spawning at home
 # TODO: reskin villagers
-# TODO: make the door opening animation nto queue when spawning at home
+# TODO: make villagers walk even when I'm in buildings
 # TODO: implement zoomed-in mode
+# TODO: refine interactions
+# TODO: interiors
+# TODO: design storyline
+# TODO: implement storyline
+# TODO: implement tutorial
 # TODO: put atmospheric jungle in the game

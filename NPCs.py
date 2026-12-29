@@ -224,8 +224,7 @@ class Villager:
             return 'right'
 
 
-# Each entry has coordinates, a facing direction, a label, and a road waypoint.
-stop_spots = [
+stop_spots = [   #(coords,direction to face, label, linking node)
     ((335.5, 372), 'up', 'bridge', '6'),
     ((116.5, 337), 'down', 'gate', '3'),
     ((890.5, 313), 'down', 'bell tower', 'L'),
