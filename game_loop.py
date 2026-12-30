@@ -32,11 +32,9 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
 
     #villager interact
     if keys[pygame.K_f] and interactable_villager:
-        print(f'interacted with {interactable_villager}')
-
         player.direction = interactable_villager.turn_to_face(player.player_x, player.player_y)
-        print(player.direction)
-        print(interactable_villager.direction)
+        player.idling = True
+        interactable_villager.idling = True
 
     map.display_floor(background_surface)
 
