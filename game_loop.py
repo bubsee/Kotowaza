@@ -11,6 +11,8 @@ import settings
 
 frame = 0
 frame_counter = 0
+interacting = False
+target_zoom = settings.ZOOM_FACTOR*2.5
 
 interactable_villager = None
 
@@ -23,7 +25,7 @@ def map_to_screen(position, camera, screen):     #used to place labels correctly
     return screen_x, screen_y
 
 def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
-    global frame, frame_counter, interactable_villager
+    global frame, frame_counter, interactable_villager, interacting, target_zoom
 
     settings.INITIAL_ENTRY = False
     keys = pygame.key.get_pressed()
@@ -32,9 +34,18 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
 
     #villager interact
     if keys[pygame.K_f] and interactable_villager:
-        player.direction = interactable_villager.turn_to_face(player.player_x, player.player_y)
+        interacting = True
+
+    if interacting:
+        player.can_move = False
+        player.direction = interactable_villager.turn_to_face(player.player_x,player.player_y)
         player.idling = True
         interactable_villager.idling = True
+
+        # zoom in
+        if settings.ZOOM_FACTOR < target_zoom:
+            settings.ZOOM_FACTOR = settings.ZOOM_FACTOR + 0.1
+
 
     map.display_floor(background_surface)
 
@@ -100,7 +111,8 @@ def run(screen, background_surface, hitboxes_showing, pathfinding_showing):
         if villager.close_by((player.player_x, player.player_y)):
             interactable_villager = villager
             label_position = map_to_screen((villager.x, villager.y), zoom_camera, screen)  #makes sure it looks good after zooms
-            labels.Label(screen, label_position, '[F] interact')
+            if not interacting:
+                labels.Label(screen, label_position, '[F] interact')
 
     entrance = interiors.entrance_at(player.player_x, player.player_y)
     if entrance:

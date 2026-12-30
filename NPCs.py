@@ -32,6 +32,7 @@ class Villager:
         NPCs.append(self)
         #animation stuff
         self.direction = 'down'
+        self.interacting = False
         self.frame = 0    #frame counter (moves slower than the overall counter and only goes 1-4)
         self.frame_counter = 0     #overall counter
         self.current_image = None
@@ -145,27 +146,28 @@ class Villager:
         return True
 
     def update_movement(self, sprite_hitbox):
-        self.is_tapping_foot = True
-        if self.wait_timer:
-            self.wait_timer -= 1
-            return
-
-        if not self.route:
-            found_route = self.choose_destination()
-            if not found_route:
-                self.wait_timer = ROUTE_RETRY_FRAMES
+        if not self.interacting:
+            self.is_tapping_foot = True
+            if self.wait_timer:
+                self.wait_timer -= 1
                 return
 
-        if self.route:
-            next_point = self.route[0]
-            if self.move_toward(next_point, sprite_hitbox):
-                self.is_tapping_foot = False
+            if not self.route:
+                found_route = self.choose_destination()
+                if not found_route:
+                    self.wait_timer = ROUTE_RETRY_FRAMES
+                    return
 
-        if not self.route:
-            self.arrived = True
-            self.is_tapping_foot = True
-            self.wait_timer = VILLAGER_WAIT_LENGTH
-            self.direction = self.end_point[1]
+            if self.route:
+                next_point = self.route[0]
+                if self.move_toward(next_point, sprite_hitbox):
+                    self.is_tapping_foot = False
+
+            if not self.route:
+                self.arrived = True
+                self.is_tapping_foot = True
+                self.wait_timer = VILLAGER_WAIT_LENGTH
+                self.direction = self.end_point[1]
 
     def walk_to_destination(self, screen, notebook_open, sprite_hitbox):
         if notebook_open:
@@ -215,6 +217,7 @@ class Villager:
         return False
 
     def turn_to_face(self, player_x, player_y):  #called when a conversation is initiated   NEEDS FIXING
+        self.interacting = True
         if player_x > (self.x):
             self.direction = 'right'
             return 'left'

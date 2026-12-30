@@ -6,6 +6,7 @@ from settings import *
 
 # whether idling or not
 idling = True
+can_move = True
 
 #set where player starts
 building = STARTER_BUILDING
@@ -24,22 +25,23 @@ def move(keys, collision_check, speed_multiplier=1):       #decides how the spri
 
     new_x, new_y = player_x, player_y
 
-    # -------- Movement input --------
-    if keys[pygame.K_LEFT] or keys[pygame.K_a]:
-        direction = "left"
-        new_x -= PLAYER_SPEED * speed_multiplier
+    if can_move == True:
+        # -------- Movement input --------
+        if keys[pygame.K_LEFT] or keys[pygame.K_a]:
+            direction = "left"
+            new_x -= PLAYER_SPEED * speed_multiplier
 
-    elif keys[pygame.K_RIGHT] or keys[pygame.K_d]:
-        direction = "right"
-        new_x += PLAYER_SPEED * speed_multiplier
+        elif keys[pygame.K_RIGHT] or keys[pygame.K_d]:
+            direction = "right"
+            new_x += PLAYER_SPEED * speed_multiplier
 
-    elif keys[pygame.K_UP] or keys[pygame.K_w]:
-        direction = "up"
-        new_y -= PLAYER_SPEED * speed_multiplier
+        elif keys[pygame.K_UP] or keys[pygame.K_w]:
+            direction = "up"
+            new_y -= PLAYER_SPEED * speed_multiplier
 
-    elif keys[pygame.K_DOWN] or keys[pygame.K_s]:
-        direction = "down"
-        new_y += PLAYER_SPEED * speed_multiplier
+        elif keys[pygame.K_DOWN] or keys[pygame.K_s]:
+            direction = "down"
+            new_y += PLAYER_SPEED * speed_multiplier
 
     # -------- Collision detection --------
     sprite_hitbox = pygame.Rect(

@@ -31,7 +31,6 @@ while True:
         screen = pygame.display.get_surface()
         run_intro = False
     elif settings.NOTEBOOK_OPEN:
-        player.idling = True
         menu.run_notebook_screen(screen, settings.NOTEBOOK_OPEN, notebook_screenshot)
     elif player.building:
         screen.fill((0, 0, 0))
